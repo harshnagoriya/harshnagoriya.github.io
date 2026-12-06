@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <!-- Basic document metadata -->
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Harsh Nagoriya | Systems lab</title>
+    <meta content="Systems lab | Harsh Nagoriya, software engineer and independent researcher." name="description" />
+    <meta content="Harsh Nagoriya" name="author" />
+    <meta content="index, follow, max-image-preview:large" name="robots" />
+    <meta content="#232f3e" name="theme-color" />
+    <!-- Canonical production URL -->
+    <link href="https://harshnagoriya.dev/lab.html" rel="canonical" />
+    <!-- Open Graph metadata -->
+    <meta content="website" property="og:type" />
+    <meta content="Harsh Nagoriya" property="og:site_name" />
+    <meta content="Harsh Nagoriya | Systems lab" property="og:title" />
+    <meta content="Systems lab | Harsh Nagoriya, software engineer and independent researcher."
+        property="og:description" />
+    <meta content="https://harshnagoriya.dev/assets/img/index.png" property="og:image" />
+    <meta content="image/png" property="og:image:type" />
+    <meta content="500" property="og:image:width" />
+    <meta content="500" property="og:image:height" />
+    <meta content="Portrait of Harsh Nagoriya" property="og:image:alt" />
+    <!-- X/Twitter metadata -->
+    <meta content="summary" name="twitter:card" />
+    <meta content="Harsh Nagoriya | Systems lab" name="twitter:title" />
+    <meta content="Systems lab | Harsh Nagoriya, software engineer and independent researcher."
+        name="twitter:description" />
+    <meta content="https://harshnagoriya.dev/assets/img/index.png" name="twitter:image" />
+    <meta content="Portrait of Harsh Nagoriya" name="twitter:image:alt" />
+    <!-- Favicons and web-app manifest -->
+    <link href="/assets/img/photo_for_icon.png" rel="icon" type="image/png" />
+    <link href="/assets/img/photo_for_icon.png" rel="apple-touch-icon" />
+    <link href="/site.webmanifest" rel="manifest" />
+    <!-- Existing website styles and fonts -->
+    <!-- Structured data -->
+
+    <link href="portfolio.css" rel="stylesheet" />
+</head>
+
+<body class="inner-page"><a class="skip-link" href="index.html#home">Skip to content</a>
+    <!-- Header -->
+    <header class="site-header">
+        <nav aria-label="Main navigation" class="site-nav"><a class="wordmark"
+                href="index.html">harshnagoriya<span>.dev</span></a>
+            <div class="nav-links"><a href="index.html">Home</a><a href="work.html">Work</a><a
+                    href="research.html">Research</a><a aria-current="page" href="lab.html">Lab</a><a
+                    href="projects.html">Projects</a><a href="about.html">About</a><a class="resume"
+                    href="assets/Harsh_Resume.pdf" rel="noopener" target="_blank">Résumé ↗</a><button
+                    aria-label="Toggle color theme" class="theme-toggle" id="theme-toggle" title="Toggle color theme"
+                    type="button">◐ <span>Theme</span></button></div>
+        </nav>
+    </header>
+    <!-- Hero Section -->
+    <main id="main-content">
+        <div class="page-lead">
+            <h1>Systems lab<span class="period">.</span></h1>
+        </div>
+        <section class="lab-section" id="lab">
+            <div class="container">
+                <div class="section-side"><span class="eyebrow">EXPERIMENT 01</span>
+                    <h2 class="section-title">Systems lab</h2>
+                    <p class="side-note">A small model of a distributed service.</p>
+                </div>
+                <div class="lab-body">
+                    <h3>What happens when a worker fails?</h3>
+                    <p class="lab-intro">Route requests across three workers. Take one offline, change the incoming
+                        load, or exhaust the remaining capacity.</p>
+                    <div class="sim" id="sim">
+                        <div class="sim-top"><span class="mono">routing / sandbox</span><span aria-live="polite"
+                                class="sim-state" id="sim-state">All workers healthy</span></div>
+                        <div class="topology">
+                            <div class="sim-node source">Incoming requests <strong id="incoming">100 req/s</strong>
+                            </div>
+                            <div class="stem"></div>
+                            <div class="sim-node balancer">Load balancer <small>Round robin</small></div><svg
+                                aria-hidden="true" class="branches" preserveaspectratio="none" viewbox="0 0 600 42">
+                                <path d="M300 0 V14 H100 V42" id="route0"></path>
+                                <path d="M300 0 V42" id="route1"></path>
+                                <path d="M300 0 V14 H500 V42" id="route2"></path>
+                            </svg>
+                            <div class="workers"><button aria-pressed="true" class="worker" data-worker="0"
+                                    type="button"><span>worker-01</span><strong>34/s</strong><small>Healthy · 60/s
+                                        max</small></button><button aria-pressed="true" class="worker" data-worker="1"
+                                    type="button"><span>worker-02</span><strong>33/s</strong><small>Healthy · 60/s
+                                        max</small></button><button aria-pressed="true" class="worker" data-worker="2"
+                                    type="button"><span>worker-03</span><strong>33/s</strong><small>Healthy · 60/s
+                                        max</small></button></div>
+                        </div>
+                        <div class="sim-controls"><label for="load">Incoming load <output for="load" id="load-value">100
+                                    req/s</output></label><input id="load" max="240" min="0" step="5" type="range"
+                                value="100" />
+                            <div class="sim-buttons"><button id="fail-worker" type="button">Fail a
+                                    worker</button><button id="reset-sim" type="button">Reset</button></div>
+                        </div>
+                        <dl class="sim-metrics">
+                            <div>
+                                <dt>Healthy</dt>
+                                <dd id="healthy">3/3</dd>
+                            </div>
+                            <div>
+                                <dt>Served / sec</dt>
+                                <dd id="served">100</dd>
+                            </div>
+                            <div>
+                                <dt>Dropped / sec</dt>
+                                <dd id="dropped">0</dd>
+                            </div>
+                            <div>
+                                <dt>Spare capacity</dt>
+                                <dd id="spare">80/s</dd>
+                            </div>
+                        </dl>
+                        <p aria-live="polite" class="sim-explanation" id="sim-explanation">All requests fit within
+                            available capacity.</p>
+                    </div>
+                    <p class="lab-footnote">Click any worker to toggle its health. Instant health detection, equal
+                        capacity (60 requests/s each), no queue or retries. An illustrative model, not live EC2 data or
+                        an exact AWS load balancer implementation. <a
+                            href="https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html">ELB
+                            documentation ↗</a></p>
+                </div>
+            </div>
+        </section>
+        <section id="quorum">
+            <div class="container">
+                <div class="section-side">
+                    <h2 class="section-title">Majority quorum</h2>
+                    <p class="side-note">Five replicas, three required.</p>
+                </div>
+                <div>
+                    <h3>When does a majority disappear?</h3>
+                    <p class="quorum-copy">Toggle replicas to explore the majority threshold for a five-member system.
+                    </p>
+                    <div class="quorum-lab">
+                        <div class="quorum-grid"><button aria-pressed="true" class="qnode" type="button">R1 /
+                                UP</button><button aria-pressed="true" class="qnode" type="button">R2 /
+                                UP</button><button aria-pressed="true" class="qnode" type="button">R3 /
+                                UP</button><button aria-pressed="true" class="qnode" type="button">R4 /
+                                UP</button><button aria-pressed="true" class="qnode" type="button">R5 / UP</button>
+                        </div>
+                        <p aria-live="polite" class="quorum-state" id="qstate">Majority reachable — 5/5</p>
+                        <p class="quorum-copy" id="qcopy">A majority of replicas is reachable.</p>
+                        <div class="sim-buttons"><button id="qreset" type="button">Restore replicas</button></div>
+                    </div>
+                    <p class="lab-footnote">Availability model only. Reachability of a majority does not by itself
+                        establish election, consistency or commit safety. No network delays, partitions or log
+                        replication are modeled.</p>
+                </div>
+            </div>
+        </section>
+        <section id="notes">
+            <div class="container">
+                <h2 class="section-title">Engineering Notes</h2>
+                <div>
+                    <details class="technical-note">
+                        <summary><span>Capacity after a worker failure</span></summary>
+                        <p>Three workers at 60 requests/s each provide 180 requests/s of aggregate capacity. At 150
+                            requests/s, losing one worker leaves 120 requests/s of capacity and 30 requests/s unserved.
+                        </p>
+                        <p>The model omits queues, retries and health-check delays.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Harsh Nagoriya. All rights reserved.</p>
+            <button class="terminal-trigger" id="open-terminal" type="button">~/terminal <kbd>~</kbd></button>
+        </div>
+    </footer>
+    <dialog aria-labelledby="terminal-title" id="terminal">
+        <div class="terminal-bar"><span id="terminal-title">harshnagoriya.dev : terminal</span><button
+                aria-label="Close terminal" id="close-terminal" type="button">×</button></div>
+        <div aria-live="polite" id="terminal-output" role="log">
+            <p>Portfolio shell. Type help to see commands.</p>
+        </div>
+        <form id="terminal-form"><label for="terminal-input">guest@hn:~$</label><input aria-label="Terminal command"
+                autocomplete="off" id="terminal-input" spellcheck="false" /></form>
+    </dialog>
+    <script defer="" src="portfolio.js"></script>
+</body>
+
+</html>
