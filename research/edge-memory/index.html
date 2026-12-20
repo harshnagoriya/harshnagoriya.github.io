@@ -143,6 +143,7 @@
 <h2>Abstract</h2>
 <p>Persistent language-model agents need to carry information across interactions, but on edge devices that memory competes with inference, retrieval, and other workloads for limited resources. The cost therefore extends beyond the storage of conversation history. Summarisation, indexing, retrieval, reuse of attention state, and synchronisation between copies all consume resources and can affect the correctness of later responses. We review 46 studies spanning agent memory, edge inference, retrieval, evaluation, and security, and organise the literature around the operations performed on memory. The review distinguishes semantic memory from context capacity and key-value (KV) cache residency, and examines how memory representation, lifetime, placement, ownership, validity, and cost interact. We also present a reference architecture that keeps authoritative records separate from derived summaries, indexes, and model-specific caches, together with an accounting model covering resident memory, persistent storage, latency, maintenance work, energy use, and communication. Across the reviewed studies, placement remains workload dependent. Device, edge, cloud, and hybrid designs make different trade-offs in local resource use, connectivity, data exposure, and staleness. Several problems remain open, including joint budgeting of semantic memory and runtime state, recovery after disconnected updates, traceable compression and forgetting, and evaluation that measures memory quality alongside device cost.</p>
 <p class="muted"><strong>Topics:</strong> LLM agents, edge computing, persistent memory, KV cache, retrieval-augmented generation</p>
+<h2>Interactive model</h2><p><a href="/lab/#edge-memory">Explore edge memory placement in the Systems Lab ↗</a>. A simplified browser demonstration, separate from the paper’s reported experiments.</p>
 <h2>Code and reproducibility</h2><p>Review evidence for 46 studies, resource-accounting calculations, and 216 hypothetical analytical scenarios. The companion does not measure physical devices.</p><p><a href="https://github.com/harshnagoriya/edge-agent-memory-benchmark">Explore code, data and run instructions ↗</a></p>
 <h2>How to cite</h2>
 <p id="paper-citation">Harsh Sanjaykumar Nagoriya. Memory-Augmented LLM Agents at the Edge: A Survey of Memory Operations, Placement, and Resource Trade-Offs. Journal of Network and Information Security, 14(2), 1–17 (2026). https://doi.org/10.21863/jnis/2026.14.2.001</p>
@@ -171,3 +172,4 @@
 </body>
 
 </html>
+

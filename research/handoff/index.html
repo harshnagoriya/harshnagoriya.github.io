@@ -123,6 +123,7 @@
 <h2>Abstract</h2>
 <p>Multi-agent systems built from large language models delegate work through prompts, shared state, and tool access. Frameworks usually specify agent selection and communication, but often leave responsibility transfer implicit. A worker may consequently act on stale dependencies, exceed its authority, claim completion without satisfying a postcondition, or continue after cancellation. We review 64 works selected from 81 candidate records, with 72 unique works remaining after deduplication. The corpus covers orchestration, agent security, task allocation, workflow semantics, authorization, and provenance. We derive a nine-field handoff model and a lifecycle separating selection, acceptance, execution, verification, commit, recovery, and revocation. The reviewed literature describes decomposition, routing, and communication more consistently than ownership transfer, task-scoped authority, revocation, and verified completion. Recent security mechanisms formalize capability control and authority lineage, but seldom connect them to task semantics and completion state. We identify delegation-specific failure modes and propose evaluation criteria that distinguish task success from authority conformance, ownership continuity, execution uniqueness, and verified completion. The model provides an analytical basis for checking whether handoff state remains consistent across agents; its combined reliability benefit and coordination cost remain to be evaluated.</p>
 <p class="muted"><strong>Topics:</strong> LLM agents, multi-agent systems, delegation, authorization, provenance, handoff</p>
+<h2>Interactive model</h2><p><a href="/lab/#handoff">Explore handoff verification in the Systems Lab ↗</a>. A simplified browser demonstration, separate from the paper’s reported experiments.</p>
 <h2>Code and reproducibility</h2><p>A companion simulator varies eight return-check predicates and tests duplicate handling. Its balanced synthetic cases do not estimate real-world failure rates.</p><p><a href="https://github.com/harshnagoriya/agent-handoff-verification">Explore code, data and run instructions ↗</a></p>
 <h2>How to cite</h2>
 <p id="paper-citation">Sushma Chowdary Mallampati and Harsh Sanjaykumar Nagoriya. Handoff Correctness in LLM Multi-Agent Systems: Contracts, Authority, and Recovery. Accepted for publication in International Journal of Engineering and Future Technology; author version (2026). https://harshnagoriya.dev/research/handoff/</p>
@@ -151,3 +152,4 @@
 </body>
 
 </html>
+

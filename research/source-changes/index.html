@@ -123,6 +123,7 @@
 <h2>Abstract</h2>
 <p>Correcting an observation in an agent’s memory can leave an obsolete claim in a summary or in the hands of a worker preparing an action. We study both failures in an in-memory implementation that tracks dependencies at the level of source fields and derived units. When a worker returns, the receiver checks its input generations, current permissions, ownership token, and request key. In 480 scripted scenarios with complete dependencies, both item-level and unit-level tracking prevented stale reads. Withholding entire items denied 21.6% of reads of unaffected units. Unit tracking preserved all of those reads at an additional 79.8 bytes of serialized metadata per unit, while withholding 57.6% of affected reads. Omitting direct dependency links with probability 0.10 left 8.5% of affected reads stale and allowed 17 stale-input commits among 265 accepted results. With complete lineage, ownership checks and duplicate suppression together reproduced the expected effects on all 440 workflows with returning results. In a separate test on 78 LongMemEval questions, a supplied supersession link moved newer evidence to first place on 69 questions, up from 33. Judged answer accuracy increased by 9.0 percentage points, with a paired 95% interval from −3.8 to +21.8 points. The retrieval gain therefore leaves the effect on answer correctness unresolved.</p>
 <p class="muted"><strong>Topics:</strong> agent memory correction, data lineage, stale inputs, LongMemEval, delegated results, multi-agent systems</p>
+<h2>Interactive model</h2><p><a href="/lab/#source-changes">Explore source correction &amp; replay in the Systems Lab ↗</a>. A simplified browser demonstration, separate from the paper’s reported experiments.</p>
 <h2>Code and reproducibility</h2><p>The public replication package contains 480 scripted scenarios, Python replay code and reference CSVs; it excludes the LongMemEval answer judgments and timing measurements.</p><p><a href="https://github.com/harshnagoriya/agent-memory-replay">Explore code, data and run instructions ↗</a></p>
 <h2>How to cite</h2>
 <p id="paper-citation">Harsh Sanjaykumar Nagoriya and Sushma Chowdary Mallampati. When a Source Changes: Correcting Agent Memory and Validating Delegated Results. Author preprint (2026). https://harshnagoriya.dev/research/source-changes/</p>
@@ -152,3 +153,4 @@
 </body>
 
 </html>
+

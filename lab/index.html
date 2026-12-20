@@ -6,8 +6,8 @@
     <!-- Basic document metadata -->
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <title>Distributed Systems Lab | Harsh Nagoriya</title>
-    <meta name="description" content="Explore systems experiments, research prototypes, and interactive demonstrations by Harsh Nagoriya." />
+    <title>AI Agent Memory &amp; Distributed Systems Lab | Harsh Nagoriya</title>
+    <meta name="description" content="Interactive research demonstrations by Harsh Nagoriya on LLM agent memory, semantic coherence, distributed state, handoff correctness, progress detection, and workflow termination." />
     <meta content="Harsh Nagoriya" name="author" />
     <meta content="index, follow, max-image-preview:large" name="robots" />
     <meta content="#232f3e" name="theme-color" />
@@ -17,8 +17,8 @@
     <!-- Open Graph metadata -->
     <meta property="og:type" content="website" />
     <meta content="Harsh Nagoriya" property="og:site_name" />
-    <meta property="og:title" content="Distributed Systems Lab | Harsh Nagoriya" />
-    <meta property="og:description" content="Explore systems experiments, research prototypes, and interactive demonstrations by Harsh Nagoriya." />
+    <meta property="og:title" content="AI Agent Memory &amp; Distributed Systems Lab | Harsh Nagoriya" />
+    <meta property="og:description" content="Interactive research demonstrations by Harsh Nagoriya on LLM agent memory, semantic coherence, distributed state, handoff correctness, progress detection, and workflow termination." />
     <meta content="https://harshnagoriya.dev/assets/img/index.png" property="og:image" />
     <meta content="image/png" property="og:image:type" />
     <meta content="500" property="og:image:width" />
@@ -26,8 +26,8 @@
     <meta content="Portrait of Harsh Nagoriya" property="og:image:alt" />
     <!-- X/Twitter metadata -->
     <meta content="summary" name="twitter:card" />
-    <meta name="twitter:title" content="Distributed Systems Lab | Harsh Nagoriya" />
-    <meta name="twitter:description" content="Explore systems experiments, research prototypes, and interactive demonstrations by Harsh Nagoriya." />
+    <meta name="twitter:title" content="AI Agent Memory &amp; Distributed Systems Lab | Harsh Nagoriya" />
+    <meta name="twitter:description" content="Interactive research demonstrations by Harsh Nagoriya on LLM agent memory, semantic coherence, distributed state, handoff correctness, progress detection, and workflow termination." />
     <meta content="https://harshnagoriya.dev/assets/img/index.png" name="twitter:image" />
     <meta content="Portrait of Harsh Nagoriya" name="twitter:image:alt" />
     <!-- Favicons and web-app manifest -->
@@ -38,6 +38,7 @@
     <!-- Structured data -->
 
     <link href="/portfolio.css" rel="stylesheet" />
+    <link href="/lab/research-lab.css" rel="stylesheet" />
 </head>
 
 <body class="inner-page"><a class="skip-link" href="#main-content">Skip to content</a>
@@ -57,11 +58,140 @@
     <main id="main-content">
         <div class="page-lead">
             <h1>Systems lab<span class="period">.</span></h1>
+            <p>Interactive models of agent memory, distributed state, and reliable multi-agent coordination, grounded in the <a href="/research/">research publications</a>. Each model is a simplified browser-based demonstration; the original experiments and evidence live with their papers.</p>
         </div>
+<nav class="rl-index" aria-label="Lab experiments"><div><h2>Agent memory</h2><a href="#semantic-coherence">Memory coherence <span aria-hidden="true">↘</span></a><a href="#edge-memory">Edge memory placement <span aria-hidden="true">↘</span></a><a href="#distributed-state">Shared state &amp; revocation <span aria-hidden="true">↘</span></a><a href="#source-changes">Source correction &amp; replay <span aria-hidden="true">↘</span></a></div><div><h2>Agent coordination</h2><a href="#handoff">Handoff verification <span aria-hidden="true">↘</span></a><a href="#coordination">Progress &amp; failure detection <span aria-hidden="true">↘</span></a><a href="#workflow-completion">Workflow termination <span aria-hidden="true">↘</span></a></div><div><h2>Systems fundamentals</h2><a href="#lab">Worker failure <span aria-hidden="true">↘</span></a><a href="#quorum">Majority quorum <span aria-hidden="true">↘</span></a></div></nav>
+<noscript><p class="rl-noscript">JavaScript is required to interact with the models. The research context and paper links remain available below.</p></noscript>
+<section class="rl-experiment" id="semantic-coherence">
+<div class="container rl-layout">
+    <div class="rl-side"><p class="eyebrow">Agent memory</p><h2>Memory coherence after a correction</h2>
+        <p class="rl-paper">Related paper<br><a href="/research/semantic-coherence/">Semantic Coherence in Agent Memory: A Distributed-Systems Perspective on Consolidation, Forgetting, and Tiered State</a></p>
+        <p class="paper-links rl-paper-links"><a href="/research/semantic-coherence/">Paper &amp; citation ↗</a> <a href="/research/semantic-coherence/paper.pdf">Read PDF ↓</a> <a href="https://publishingindia.com/archive/ijdcc/semantic-coherence-in-agent-memory-a-distributed-systems-perspective-on-consolidation-forgetting-and-tiered-state" rel="noopener noreferrer">Journal ↗</a> <a href="https://doi.org/10.21863/ijdcc/2026.14.1.001" rel="noopener noreferrer">DOI ↗</a> <a href="https://github.com/harshnagoriya/semantic-memory-coherence" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/semantic-memory-coherence/blob/main/paper/citation.bib">BibTeX ↗</a></p></div>
+    <div class="rl-body"><h3>Can a retrieved summary become invalid after its source changes?</h3><p class="lab-intro">A persistent summary and a profile both depend on the same source record. Change the source version, then compare unguarded retrieval, invalidation, and repair.</p>
+        <form class="rl-sim" data-model="semantic-coherence">
+            <div class="sim-top"><span class="mono">Illustrative model</span><button type="reset" class="rl-reset">Reset</button></div>
+            <div class="rl-controls"><label class="rl-control"><span>Source version <output data-value="version">2</output></span><input name="version" type="range" min="1" max="5" step="1" value="2" data-unit=""></label><label class="rl-control"><span>Read policy</span><select name="policy"><option value="naive">Serve cached values</option><option value="invalidate" selected>Invalidate known dependents</option><option value="repair">Rebuild known dependents</option></select></label></div>
+            <div class="rl-result" aria-live="polite" aria-atomic="true" data-result>
+                <p>Adjust the model controls to explore this scenario.</p>
+            </div>
+        </form>
+        <p class="lab-footnote">Two derived records were built from source v1, and both dependencies are known. Repairs are instantaneous in this model; only version coherence is tested, not semantic accuracy.</p>
+        <p class="rl-finding"><strong>Research context.</strong> The published review proposes a lineage-aware coherence contract. The contract itself is an author-derived design, not an evaluated implementation.</p>
+    </div>
+</div>
+</section>
+<section class="rl-experiment" id="edge-memory">
+<div class="container rl-layout">
+    <div class="rl-side"><p class="eyebrow">Agent memory</p><h2>Placing memory across device and cloud</h2>
+        <p class="rl-paper">Related paper<br><a href="/research/edge-memory/">Memory-Augmented LLM Agents at the Edge: A Survey of Memory Operations, Placement, and Resource Trade-Offs</a></p>
+        <p class="paper-links rl-paper-links"><a href="/research/edge-memory/">Paper &amp; citation ↗</a> <a href="/research/edge-memory/paper.pdf">Read PDF ↓</a> <a href="https://www.publishingindia.com/archive/jnis/memory-augmented-llm-agents-at-the-edge-a-survey-of-memory-operations-placement-and-resource-trade-offs" rel="noopener noreferrer">Journal ↗</a> <a href="https://doi.org/10.21863/jnis/2026.14.2.001" rel="noopener noreferrer">DOI ↗</a> <a href="https://github.com/harshnagoriya/edge-agent-memory-benchmark" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/edge-agent-memory-benchmark/blob/main/paper/citation.bib">BibTeX ↗</a></p></div>
+    <div class="rl-body"><h3>How does local memory capacity change retrieval availability?</h3><p class="lab-intro">Compare a fully local semantic index, a small local cache, and cloud retrieval under a fixed memory budget and changing connectivity.</p>
+        <form class="rl-sim" data-model="edge-memory">
+            <div class="sim-top"><span class="mono">Illustrative model</span><button type="reset" class="rl-reset">Reset</button></div>
+            <div class="rl-controls"><label class="rl-control"><span>Index placement</span><select name="placement"><option value="local">All local</option><option value="hybrid" selected>25% cached locally</option><option value="remote">Cloud only</option></select></label><label class="rl-control"><span>Index size <output data-value="size">512 MiB</output></span><input name="size" type="range" min="64" max="1024" step="64" value="512" data-unit=" MiB"></label><label class="rl-control"><span>Local budget <output data-value="budget">256 MiB</output></span><input name="budget" type="range" min="64" max="1024" step="64" value="256" data-unit=" MiB"></label><label class="rl-control"><span>Network round trip <output data-value="rtt">80 ms</output></span><input name="rtt" type="range" min="10" max="250" step="10" value="80" data-unit=" ms"></label><label class="rl-check"><input type="checkbox" name="online" checked> <span>Network connected</span></label></div>
+            <div class="rl-result" aria-live="polite" aria-atomic="true" data-result>
+                <p>Adjust the model controls to explore this scenario.</p>
+            </div>
+        </form>
+        <p class="lab-footnote">Hypothetical latency: 10 ms local, 30 ms remote processing plus one round trip; the hybrid keeps a full remote index and caches 25% locally, with an assumed 25% hit fraction. Budget covers only the semantic index, not model weights, KV cache or energy. An over-budget configuration does not start; mean latency is over reachable lookups only.</p>
+        <p class="rl-finding"><strong>Research context.</strong> The published survey reviews 46 studies and separates authoritative records, derived semantic memory, and runtime caches. Its companion analytical scenarios are not physical-device measurements.</p>
+    </div>
+</div>
+</section>
+<section class="rl-experiment" id="distributed-state">
+<div class="container rl-layout">
+    <div class="rl-side"><p class="eyebrow">Agent memory</p><h2>Shared memory and revoked state</h2>
+        <p class="rl-paper">Related paper<br><a href="/research/distributed-state/">Memory as Distributed State in Multi-Agent LLM Systems</a></p>
+        <p class="paper-links rl-paper-links"><a href="/research/distributed-state/">Paper &amp; citation ↗</a> <a href="https://www.researchgate.net/publication/415461413_Memory_as_Distributed_State_in_Multi-Agent_LLM_Systems" rel="noopener noreferrer">Preprint ↗</a> <a href="https://github.com/harshnagoriya/distributed-agent-memory" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/distributed-agent-memory/blob/main/paper/citation.bib">BibTeX ↗</a></p></div>
+    <div class="rl-body"><h3>Can a delayed write resurrect a revoked memory?</h3><p class="lab-intro">A coordinator tombstones record v1 at generation v2. A worker may replay the old record later, or become disconnected before it learns of the revocation.</p>
+        <form class="rl-sim" data-model="distributed-state">
+            <div class="sim-top"><span class="mono">Illustrative model</span><button type="reset" class="rl-reset">Reset</button></div>
+            <div class="rl-controls"><label class="rl-control"><span>Read/write policy</span><select name="policy"><option value="arrival">Apply writes by arrival</option><option value="version" selected>Reject older generations</option><option value="canonical">Versioned writes + canonical read check</option></select></label><label class="rl-check"><input type="checkbox" name="late" checked> <span>Replay delayed v1 write</span></label><label class="rl-check"><input type="checkbox" name="online" checked> <span>Worker connected during revocation</span></label></div>
+            <div class="rl-result" aria-live="polite" aria-atomic="true" data-result>
+                <p>Adjust the model controls to explore this scenario.</p>
+            </div>
+        </form>
+        <p class="lab-footnote">A single record has a trusted monotonically increasing generation. An offline worker misses the tombstone. A canonical check fails closed if unreachable. Hiding a record is not physical erasure.</p>
+        <p class="rl-finding"><strong>Research context.</strong> The accepted manuscript treats memory as mutable shared state and separates data, control, and governance planes.</p>
+    </div>
+</div>
+</section>
+<section class="rl-experiment" id="handoff">
+<div class="container rl-layout">
+    <div class="rl-side"><p class="eyebrow">Agent coordination</p><h2>Verifying a delegated result</h2>
+        <p class="rl-paper">Related paper<br><a href="/research/handoff/">Handoff Correctness in LLM Multi-Agent Systems: Contracts, Authority, and Recovery</a></p>
+        <p class="paper-links rl-paper-links"><a href="/research/handoff/">Paper &amp; citation ↗</a> <a href="/research/handoff/paper.pdf">Read PDF ↓</a> <a href="https://github.com/harshnagoriya/agent-handoff-verification" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/agent-handoff-verification/blob/main/paper/citation.bib">BibTeX ↗</a></p></div>
+    <div class="rl-body"><h3>When is a worker authorized to commit a returned result?</h3><p class="lab-intro">Toggle the task contract predicates to see the difference between trusting a completion message and checking the handoff before committing.</p>
+        <form class="rl-sim" data-model="handoff">
+            <div class="sim-top"><span class="mono">Illustrative model</span><button type="reset" class="rl-reset">Reset</button></div>
+            <div class="rl-controls"><label class="rl-control"><span>Return policy</span><select name="policy"><option value="trust">Trust completion message</option><option value="verify" selected>Validate contract + deduplicate</option></select></label><label class="rl-check"><input type="checkbox" name="owner" checked> <span>Ownership token is current</span></label><label class="rl-check"><input type="checkbox" name="generation" checked> <span>Inputs use current generations</span></label><label class="rl-check"><input type="checkbox" name="authority" checked> <span>Required authority is still valid</span></label><label class="rl-check"><input type="checkbox" name="postcondition" checked> <span>Task postcondition is satisfied</span></label><label class="rl-check"><input type="checkbox" name="duplicate"> <span>Request already committed</span></label></div>
+            <div class="rl-result" aria-live="polite" aria-atomic="true" data-result>
+                <p>Adjust the model controls to explore this scenario.</p>
+            </div>
+        </form>
+        <p class="lab-footnote">Four simplified return predicates and an idempotency key stand in for the broader handoff model. A verified duplicate has no new effect; the other checks are evaluated before a new commit. No external tool is called.</p>
+        <p class="rl-finding"><strong>Research context.</strong> The accepted survey derives a nine-field handoff model; the companion simulator varies eight return-check predicates. This miniature is not that full simulator.</p>
+    </div>
+</div>
+</section>
+<section class="rl-experiment" id="coordination">
+<div class="container rl-layout">
+    <div class="rl-side"><p class="eyebrow">Agent coordination</p><h2>Detecting stalled multi-agent progress</h2>
+        <p class="rl-paper">Related paper<br><a href="/research/coordination/">Coordination Reliability in LLM Multi-Agent Systems: Progress, Failure Detection, Recovery, and Termination</a></p>
+        <p class="paper-links rl-paper-links"><a href="/research/coordination/">Paper &amp; citation ↗</a> <a href="/research/coordination/paper.pdf">Read PDF ↓</a> <a href="https://github.com/harshnagoriya/multi-agent-coordination-reliability" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/multi-agent-coordination-reliability/blob/main/paper/citation.bib">BibTeX ↗</a></p></div>
+    <div class="rl-body"><h3>Does active communication prove a workflow is progressing?</h3><p class="lab-intro">Observe a synthetic worker trace over time. Compare monitoring message activity with monitoring completed work, including quiet slow workers and delegation cycles.</p>
+        <form class="rl-sim" data-model="coordination">
+            <div class="sim-top"><span class="mono">Illustrative model</span><button type="reset" class="rl-reset">Reset</button></div>
+            <div class="rl-controls"><label class="rl-control"><span>Execution trace</span><select name="scenario"><option value="healthy">Regular progress</option><option value="slow">Slow but valid work</option><option value="chatter" selected>Messages without progress</option><option value="silent">Silent worker</option><option value="cycle">Cyclic delegation</option></select></label><label class="rl-control"><span>Monitor</span><select name="policy"><option value="messages">Last message</option><option value="progress" selected>Last progress witness</option></select></label><label class="rl-control"><span>Observation tick <output data-value="tick">9</output></span><input name="tick" type="range" min="0" max="18" step="1" value="9" data-unit=""></label><label class="rl-control"><span>Inactivity threshold <output data-value="timeout">5 ticks</output></span><input name="timeout" type="range" min="2" max="12" step="1" value="5" data-unit=" ticks"></label></div>
+            <div class="rl-result" aria-live="polite" aria-atomic="true" data-result>
+                <p>Adjust the model controls to explore this scenario.</p>
+            </div>
+        </form>
+        <p class="lab-footnote">Synthetic deterministic traces: regular work advances every 3 ticks; slow work every 8; chatter/cycles send messages each tick after the first but never advance. A timeout is a suspicion, not proof of deadlock or failure.</p>
+        <p class="rl-finding"><strong>Research context.</strong> The accepted survey studies progress witnesses, failure detection, recovery, and termination; its synthetic monitor was developed after acceptance.</p>
+    </div>
+</div>
+</section>
+<section class="rl-experiment" id="source-changes">
+<div class="container rl-layout">
+    <div class="rl-side"><p class="eyebrow">Agent memory</p><h2>Correcting memory and delegated inputs</h2>
+        <p class="rl-paper">Related paper<br><a href="/research/source-changes/">When a Source Changes: Correcting Agent Memory and Validating Delegated Results</a></p>
+        <p class="paper-links rl-paper-links"><a href="/research/source-changes/">Paper &amp; citation ↗</a> <a href="/research/source-changes/paper.pdf">Read PDF ↓</a> <a href="https://github.com/harshnagoriya/agent-memory-replay" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/agent-memory-replay/blob/main/paper/citation.bib">BibTeX ↗</a></p></div>
+    <div class="rl-body"><h3>Can a returned result still be stale after memory is corrected?</h3><p class="lab-intro">A source field changes while a worker holds a v1 snapshot. Compare item-wide invalidation with unit-level lineage, and observe what happens when a dependency is missing.</p>
+        <form class="rl-sim" data-model="source-changes">
+            <div class="sim-top"><span class="mono">Illustrative model</span><button type="reset" class="rl-reset">Reset</button></div>
+            <div class="rl-controls"><label class="rl-control"><span>Invalidation scope</span><select name="granularity"><option value="item">Whole memory item</option><option value="unit" selected>Individual dependent unit</option></select></label><label class="rl-check"><input type="checkbox" name="lineage" checked> <span>Direct dependency is recorded</span></label><label class="rl-check"><input type="checkbox" name="validate" checked> <span>Validate returned input generations</span></label></div>
+            <div class="rl-result" aria-live="polite" aria-atomic="true" data-result>
+                <p>Adjust the model controls to explore this scenario.</p>
+            </div>
+        </form>
+        <p class="lab-footnote">The changed field has generation v2; the worker used v1. One unit depends on it and one does not. A missing link hides the dependency from both invalidation and result validation in this demonstration.</p>
+        <p class="rl-finding"><strong>Research context.</strong> In the manuscript’s 480 scripted scenarios, complete lineage prevented stale reads. At a 0.10 probability of omitting each direct link, 17 of 265 accepted results used stale inputs. These reported counts are separate from this illustration.</p>
+    </div>
+</div>
+</section>
+<section class="rl-experiment" id="workflow-completion">
+<div class="container rl-layout">
+    <div class="rl-side"><p class="eyebrow">Agent coordination</p><h2>Deciding when delegated work is finished</h2>
+        <p class="rl-paper">Related paper<br><a href="/research/workflow-completion/">When Is a Delegated Agent Workflow Finished? Detecting Completion from Delayed Task Reports</a></p>
+        <p class="paper-links rl-paper-links"><a href="/research/workflow-completion/">Paper &amp; citation ↗</a> <a href="/research/workflow-completion/paper.pdf">Read PDF ↓</a> <a href="https://github.com/harshnagoriya/delegated-workflow-simulator" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/delegated-workflow-simulator/blob/main/paper/citation.bib">BibTeX ↗</a></p></div>
+    <div class="rl-body"><h3>Can a supervisor stop before a delegated child finishes?</h3><p class="lab-intro">A root task finishes at tick 2 after spawning a child that finishes at tick 6. Reports can arrive in a different order. Compare stopping on the visible task list with parent-first accounting.</p>
+        <form class="rl-sim" data-model="workflow-completion">
+            <div class="sim-top"><span class="mono">Illustrative model</span><button type="reset" class="rl-reset">Reset</button></div>
+            <div class="rl-controls"><label class="rl-control"><span>Parent report delay <output data-value="parent">1 ticks</output></span><input name="parent" type="range" min="0" max="12" step="1" value="1" data-unit=" ticks"></label><label class="rl-control"><span>Child report delay <output data-value="child">3 ticks</output></span><input name="child" type="range" min="0" max="12" step="1" value="3" data-unit=" ticks"></label><label class="rl-control"><span>Supervisor observation tick <output data-value="tick">4</output></span><input name="tick" type="range" min="0" max="18" step="1" value="4" data-unit=""></label></div>
+            <div class="rl-result" aria-live="polite" aria-atomic="true" data-result>
+                <p>Adjust the model controls to explore this scenario.</p>
+            </div>
+        </form>
+        <p class="lab-footnote">One root and one child, no report loss, exact child count in the parent report. The visible-list rule ignores that count and the child is not yet registered when the root report is handled. Parent-first accounting buffers early child reports. Completion certifies execution, not answer quality.</p>
+        <p class="rl-finding"><strong>Research context.</strong> The manuscript reports 531 early stops among 1,536 schedules with reliable delivery and delays up to 48 ticks for the empty visible-list rule. Parent-first accounting eliminated those early stops in that setting.</p>
+    </div>
+</div>
+</section>
         <section class="lab-section" id="lab">
             <div class="container">
-                <div class="section-side"><span class="eyebrow">EXPERIMENT 01</span>
-                    <h2 class="section-title">Systems lab</h2>
+                <div class="section-side"><span class="eyebrow">SYSTEMS FUNDAMENTALS</span>
+                    <h2 class="section-title">Worker failure</h2>
                     <p class="side-note">A small model of a distributed service.</p>
                 </div>
                 <div class="lab-body">
@@ -182,6 +312,7 @@
                 autocomplete="off" id="terminal-input" spellcheck="false" /></form>
     </dialog>
     <script defer="" src="/portfolio.js"></script>
+    <script defer src="/lab/research-lab.js"></script>
 </body>
 
 </html>

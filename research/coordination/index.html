@@ -123,6 +123,7 @@
 <h2>Abstract</h2>
 <p>Agents built on large language models increasingly coordinate through natural-language messages, yet their transcripts reveal little about control state. A team may keep talking without resolving a dependency, pass work around a delegation cycle, or stop while required work remains unfinished. This survey treats coordination reliability as a systems problem centered on progress and termination. We review 62 papers, including 29 core studies of multi-agent coordination or reliability. Across the literature, roles and communication topology are usually specified more clearly than task ownership, dependency state, progress conditions, and terminal predicates. A runtime may therefore struggle to distinguish deadlock, livelock, starvation, or premature completion from slow but valid execution. We organize prior work by the runtime state needed to observe these conditions: task and dependency state, progress witnesses, failure detectors, recovery actions, and termination predicates. We connect research on task graphs, failure attribution, runtime monitoring, and protocol verification with classical results on liveness, deadlock, and distributed termination. We also define an evaluation method that reports progress, detection, recovery, termination correctness, and cost separately from final task quality.</p>
 <p class="muted"><strong>Topics:</strong> multi-agent systems, progress detection, livelock, recovery, termination detection</p>
+<h2>Interactive model</h2><p><a href="/lab/#coordination">Explore progress &amp; failure detection in the Systems Lab ↗</a>. A simplified browser demonstration, separate from the paper’s reported experiments.</p>
 <h2>Code and reproducibility</h2><p>A companion monitor and synthetic policy sweep illustrate progress witnesses, cyclic delegation and silent-worker cases. The simulations were created separately after acceptance.</p><p><a href="https://github.com/harshnagoriya/multi-agent-coordination-reliability">Explore code, data and run instructions ↗</a></p>
 <h2>How to cite</h2>
 <p id="paper-citation">Sushma Chowdary Mallampati and Harsh Sanjaykumar Nagoriya. Coordination Reliability in LLM Multi-Agent Systems: Progress, Failure Detection, Recovery, and Termination. Accepted for publication in International Journal of Imaging and Robotics; author version (2026). https://harshnagoriya.dev/research/coordination/</p>
@@ -151,3 +152,4 @@
 </body>
 
 </html>
+

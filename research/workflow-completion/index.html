@@ -123,6 +123,7 @@
 <h2>Abstract</h2>
 <p>A supervisor can declare a workflow complete while a delegated task is still running. We tested eight stopping rules on 1,536 execution schedules under 12 reporting conditions. With reliable delivery and delays of up to 48 ticks, an empty list of visible tasks triggered 531 early stops in 1,536 runs. A counter that applied exact child counts in arrival order stopped early 41 times, each time on a tree that branched below the root. Requiring the parent report before counting a child eliminated these errors and gave the same decision time as a recursive join. A controlled Python task group reproduced the counter failure while one registered task was still running. Both parent-first accounting and the recursive join required a report from every task. With 3% independent terminal-report loss, a single transmission certified none of 512 workflows of size 255. One independent repeat raised that count to 394. When each retry had a one-in-four chance of sharing the first transmission’s loss outcome, the count fell to 64. The certificate covers execution only. A worker can finish with an incorrect answer.</p>
 <p class="muted"><strong>Topics:</strong> termination detection, distributed workflows, discrete-event simulation, structured concurrency, multi-agent systems</p>
+<h2>Interactive model</h2><p><a href="/lab/#workflow-completion">Explore workflow termination in the Systems Lab ↗</a>. A simplified browser demonstration, separate from the paper’s reported experiments.</p>
 <h2>Code and reproducibility</h2><p>The public replication package contains 18,432 traces, eight stopping rules, Python scripts and reference measurements. Execution completion is distinct from answer quality.</p><p><a href="https://github.com/harshnagoriya/delegated-workflow-simulator">Explore code, data and run instructions ↗</a></p>
 <h2>How to cite</h2>
 <p id="paper-citation">Harsh Sanjaykumar Nagoriya and Sushma Chowdary Mallampati. When Is a Delegated Agent Workflow Finished? Detecting Completion from Delayed Task Reports. Author preprint (2026). https://harshnagoriya.dev/research/workflow-completion/</p>
@@ -152,3 +153,4 @@
 </body>
 
 </html>
+
