@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic document metadata -->
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Memory-Augmented LLM Agents at the Edge: A Survey of Memory Operations, Placement, and Resource Trade-Offs | Harsh Nagoriya</title>
+    <meta name="description" content="Reviews 46 studies on persistent agent memory and resource-constrained inference, with a reference architecture separating authoritative records from derived memory and runtime caches." />
+    <meta content="Harsh Nagoriya" name="author" />
+    <meta content="index, follow, max-image-preview:large" name="robots" />
+    <meta content="#232f3e" name="theme-color" />
+    <!-- Canonical production URL -->
+    <link rel="canonical" href="https://harshnagoriya.dev/research/edge-memory/" />
+    <meta property="og:url" content="https://harshnagoriya.dev/research/edge-memory/" />
+    <!-- Open Graph metadata -->
+    <meta property="og:type" content="article" />
+    <meta content="Harsh Nagoriya" property="og:site_name" />
+    <meta property="og:title" content="Memory-Augmented LLM Agents at the Edge: A Survey of Memory Operations, Placement, and Resource Trade-Offs | Harsh Nagoriya" />
+    <meta property="og:description" content="Reviews 46 studies on persistent agent memory and resource-constrained inference, with a reference architecture separating authoritative records from derived memory and runtime caches." />
+    <meta content="https://harshnagoriya.dev/assets/img/index.png" property="og:image" />
+    <meta content="image/png" property="og:image:type" />
+    <meta content="500" property="og:image:width" />
+    <meta content="500" property="og:image:height" />
+    <meta content="Portrait of Harsh Nagoriya" property="og:image:alt" />
+    <!-- X/Twitter metadata -->
+    <meta content="summary" name="twitter:card" />
+    <meta name="twitter:title" content="Memory-Augmented LLM Agents at the Edge: A Survey of Memory Operations, Placement, and Resource Trade-Offs | Harsh Nagoriya" />
+    <meta name="twitter:description" content="Reviews 46 studies on persistent agent memory and resource-constrained inference, with a reference architecture separating authoritative records from derived memory and runtime caches." />
+    <meta content="https://harshnagoriya.dev/assets/img/index.png" name="twitter:image" />
+    <meta content="Portrait of Harsh Nagoriya" name="twitter:image:alt" />
+    <!-- Favicons and web-app manifest -->
+    <link href="/assets/img/photo_for_icon.png" rel="icon" type="image/png" />
+    <link href="/assets/img/photo_for_icon.png" rel="apple-touch-icon" />
+    <link href="/site.webmanifest" rel="manifest" />
+    <!-- Existing website styles and fonts -->
+    <!-- Structured data -->
+
+    <link href="/portfolio.css" rel="stylesheet" />
+    <meta name="citation_title" content="Memory-Augmented LLM Agents at the Edge: A Survey of Memory Operations, Placement, and Resource Trade-Offs" />
+    <meta name="citation_author" content="Harsh Sanjaykumar Nagoriya" />
+    <meta name="citation_publication_date" content="2026/12/03" />
+    <meta name="citation_journal_title" content="Journal of Network and Information Security" />
+    <meta name="citation_volume" content="14" />
+    <meta name="citation_issue" content="2" />
+    <meta name="citation_firstpage" content="1" />
+    <meta name="citation_lastpage" content="17" />
+    <meta name="citation_doi" content="10.21863/jnis/2026.14.2.001" />
+    <meta name="citation_pdf_url" content="https://harshnagoriya.dev/research/edge-memory/paper.pdf" />
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://harshnagoriya.dev/research/edge-memory/#article",
+      "url": "https://harshnagoriya.dev/research/edge-memory/",
+      "headline": "Memory-Augmented LLM Agents at the Edge: A Survey of Memory Operations, Placement, and Resource Trade-Offs",
+      "name": "Memory-Augmented LLM Agents at the Edge: A Survey of Memory Operations, Placement, and Resource Trade-Offs",
+      "description": "Reviews 46 studies on persistent agent memory and resource-constrained inference, with a reference architecture separating authoritative records from derived memory and runtime caches.",
+      "abstract": "Persistent language-model agents need to carry information across interactions, but on edge devices that memory competes with inference, retrieval, and other workloads for limited resources. The cost therefore extends beyond the storage of conversation history. Summarisation, indexing, retrieval, reuse of attention state, and synchronisation between copies all consume resources and can affect the correctness of later responses. We review 46 studies spanning agent memory, edge inference, retrieval, evaluation, and security, and organise the literature around the operations performed on memory. The review distinguishes semantic memory from context capacity and key-value (KV) cache residency, and examines how memory representation, lifetime, placement, ownership, validity, and cost interact. We also present a reference architecture that keeps authoritative records separate from derived summaries, indexes, and model-specific caches, together with an accounting model covering resident memory, persistent storage, latency, maintenance work, energy use, and communication. Across the reviewed studies, placement remains workload dependent. Device, edge, cloud, and hybrid designs make different trade-offs in local resource use, connectivity, data exposure, and staleness. Several problems remain open, including joint budgeting of semantic memory and runtime state, recovery after disconnected updates, traceable compression and forgetting, and evaluation that measures memory quality alongside device cost.",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Harsh Sanjaykumar Nagoriya",
+          "@id": "https://harshnagoriya.dev/#person"
+        }
+      ],
+      "inLanguage": "en",
+      "keywords": "LLM agents, edge computing, persistent memory, KV cache, retrieval-augmented generation",
+      "mainEntityOfPage": "https://harshnagoriya.dev/research/edge-memory/",
+      "datePublished": "2026-12-03",
+      "isPartOf": {
+        "@type": "PublicationIssue",
+        "issueNumber": "2",
+        "isPartOf": {
+          "@type": "PublicationVolume",
+          "volumeNumber": "14",
+          "isPartOf": {
+            "@type": "Periodical",
+            "name": "Journal of Network and Information Security"
+          }
+        }
+      },
+      "pageStart": "1",
+      "pageEnd": "17",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.21863/jnis/2026.14.2.001"
+      },
+      "sameAs": "https://doi.org/10.21863/jnis/2026.14.2.001",
+      "encoding": {
+        "@type": "MediaObject",
+        "contentUrl": "https://harshnagoriya.dev/research/edge-memory/paper.pdf",
+        "encodingFormat": "application/pdf"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://harshnagoriya.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Research",
+          "item": "https://harshnagoriya.dev/research/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Memory-Augmented LLM Agents at the Edge: A Survey of Memory Operations, Placement, and Resource Trade-Offs",
+          "item": "https://harshnagoriya.dev/research/edge-memory/"
+        }
+      ]
+    }
+  ]
+}</script>
+</head>
+<body class="inner-page"><a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+        <nav aria-label="Main navigation" class="site-nav"><a class="wordmark"
+                href="/">harshnagoriya<span>.dev</span></a>
+            <div class="nav-links"><a href="/">Home</a><a href="/work/">Work</a><a aria-current="page"
+                    href="/research/">Research</a><a href="/lab/">Lab</a><a href="/projects/">Projects</a><a
+                    href="/about/">About</a><a class="resume" href="/assets/Harsh_Resume.pdf" rel="noopener"
+                    target="_blank">Résumé ↗</a><button aria-label="Toggle color theme" class="theme-toggle"
+                    id="theme-toggle" title="Toggle color theme" type="button">◐ <span>Theme</span></button></div>
+        </nav>
+    </header>
+<main id="main-content">
+<section class="papers-section paper-landing"><div class="container">
+<p class="research-links"><a href="/research/">← All research papers</a></p>
+<article>
+<p class="eyebrow">Published research</p>
+<h1 class="citation_title">Memory-Augmented LLM Agents at the Edge: A Survey of Memory Operations, Placement, and Resource Trade-Offs</h1>
+<p class="authors citation_author"><a href="https://orcid.org/0000-0002-1300-441X">Harsh Sanjaykumar Nagoriya</a></p>
+<p class="publication">Journal of Network and Information Security · Published December 3, 2026 · Vol. 14, Issue 2 · pp. 1–17</p>
+<p class="paper-links"><a href="paper.pdf">Read PDF ↓</a> <a href="https://www.publishingindia.com/archive/jnis/memory-augmented-llm-agents-at-the-edge-a-survey-of-memory-operations-placement-and-resource-trade-offs" rel="noopener noreferrer">Journal ↗</a> <a href="https://doi.org/10.21863/jnis/2026.14.2.001" rel="noopener noreferrer">DOI ↗</a> <a href="https://github.com/harshnagoriya/edge-agent-memory-benchmark" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/edge-agent-memory-benchmark/blob/main/paper/citation.bib">BibTeX ↗</a></p>
+<h2>Abstract</h2>
+<p>Persistent language-model agents need to carry information across interactions, but on edge devices that memory competes with inference, retrieval, and other workloads for limited resources. The cost therefore extends beyond the storage of conversation history. Summarisation, indexing, retrieval, reuse of attention state, and synchronisation between copies all consume resources and can affect the correctness of later responses. We review 46 studies spanning agent memory, edge inference, retrieval, evaluation, and security, and organise the literature around the operations performed on memory. The review distinguishes semantic memory from context capacity and key-value (KV) cache residency, and examines how memory representation, lifetime, placement, ownership, validity, and cost interact. We also present a reference architecture that keeps authoritative records separate from derived summaries, indexes, and model-specific caches, together with an accounting model covering resident memory, persistent storage, latency, maintenance work, energy use, and communication. Across the reviewed studies, placement remains workload dependent. Device, edge, cloud, and hybrid designs make different trade-offs in local resource use, connectivity, data exposure, and staleness. Several problems remain open, including joint budgeting of semantic memory and runtime state, recovery after disconnected updates, traceable compression and forgetting, and evaluation that measures memory quality alongside device cost.</p>
+<p class="muted"><strong>Topics:</strong> LLM agents, edge computing, persistent memory, KV cache, retrieval-augmented generation</p>
+<h2>Code and reproducibility</h2><p>Review evidence for 46 studies, resource-accounting calculations, and 216 hypothetical analytical scenarios. The companion does not measure physical devices.</p><p><a href="https://github.com/harshnagoriya/edge-agent-memory-benchmark">Explore code, data and run instructions ↗</a></p>
+<h2>How to cite</h2>
+<p id="paper-citation">Harsh Sanjaykumar Nagoriya. Memory-Augmented LLM Agents at the Edge: A Survey of Memory Operations, Placement, and Resource Trade-Offs. Journal of Network and Information Security, 14(2), 1–17 (2026). https://doi.org/10.21863/jnis/2026.14.2.001</p>
+<button type="button" class="theme-toggle copy-citation" data-copy-citation>Copy citation</button><span id="copy-status" role="status" aria-live="polite"></span>
+<p>For reproducibility, cite the paper and identify the exact companion repository revision used.</p>
+<h2>Related research</h2><ul><li><a href="/research/semantic-coherence/">Semantic Coherence in Agent Memory: A Distributed-Systems Perspective on Consolidation, Forgetting, and Tiered State</a></li>
+<li><a href="/research/distributed-state/">Memory as Distributed State in Multi-Agent LLM Systems</a></li></ul>
+</article></div></section></main>
+<footer class="footer">
+        <div class="container">
+            <p>© 2026 Harsh Nagoriya. All rights reserved.</p>
+            <p> </p><button class="terminal-trigger" id="open-terminal" type="button">~/terminal <kbd>~</kbd></button>
+        </div>
+    </footer>
+    <dialog aria-labelledby="terminal-title" id="terminal">
+        <div class="terminal-bar"><span id="terminal-title">harshnagoriya.dev : terminal</span><button
+                aria-label="Close terminal" id="close-terminal" type="button">×</button></div>
+        <div aria-live="polite" id="terminal-output" role="log">
+            <p>Portfolio shell. Type help to see commands.</p>
+        </div>
+        <form id="terminal-form"><label for="terminal-input">guest@hn:~$</label><input aria-label="Terminal command"
+                autocomplete="off" id="terminal-input" spellcheck="false" /></form>
+    </dialog>
+    <script defer="" src="/portfolio.js"></script>
+<script>document.querySelector('[data-copy-citation]').addEventListener('click', async function () { const status = document.getElementById('copy-status'); try { await navigator.clipboard.writeText(document.getElementById('paper-citation').textContent); status.textContent = ' Citation copied.'; } catch (_) { status.textContent = ' Select the citation text to copy manually.'; } });</script>
+</body>
+
+</html>
