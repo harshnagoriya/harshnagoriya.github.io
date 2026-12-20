@@ -152,7 +152,7 @@
             const summary = element('div', 'rl-summary');
             summary.dataset.tone = data.tone;
             summary.append(element('strong', '', data.headline), element('span', '', data.detail));
-            output.replaceChildren(grid);
+            output.replaceChildren(summary, grid);
             if (data.chart) {
                 const chart = element('div', 'rl-chart');
                 chart.append(element('p', 'rl-chart-title', data.chart.title));
@@ -167,7 +167,6 @@
                 }
                 output.append(chart);
             }
-            output.append(summary);
         }
         form.addEventListener('input', render);
         form.addEventListener('change', render);
@@ -175,4 +174,44 @@
         form.addEventListener('reset', () => requestAnimationFrame(render));
         render();
     }
+    const workspace = document.getElementById('lab-workspace');
+    if (!workspace) return;
+    const panels = [...workspace.querySelectorAll('.rl-panel')];
+    const navLinks = [...workspace.querySelectorAll('.rl-index a[href^="#"]')];
+    const picker = document.getElementById('rl-select');
+    const panelIds = new Set(panels.map(panel => panel.id));
+    function currentId() {
+        const requested = location.hash.slice(1);
+        return panelIds.has(requested) ? requested : 'semantic-coherence';
+    }
+    function show(id, focusHeading = false) {
+        if (!panelIds.has(id)) return;
+        panels.forEach(panel => { panel.hidden = panel.id !== id; });
+        navLinks.forEach(link => {
+            if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+        });
+        if (picker) picker.value = id;
+        if (focusHeading) {
+            document.getElementById(id + '-title')?.focus({preventScroll: true});
+            // Bring the workspace back into view only if the reader has scrolled below it.
+            if (workspace.getBoundingClientRect().top < 0) workspace.scrollIntoView({block: 'start'});
+        }
+    }
+    function navigate(id) {
+        if (!panelIds.has(id)) return;
+        if (location.hash !== '#' + id) history.pushState(null, '', '#' + id);
+        show(id, true);
+    }
+    navLinks.forEach(link => link.addEventListener('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        navigate(link.hash.slice(1));
+    }));
+    picker?.addEventListener('change', () => navigate(picker.value));
+    window.addEventListener('hashchange', () => show(currentId()));
+    window.addEventListener('popstate', () => show(currentId()));
+    show(currentId());
+    workspace.classList.add('rl-enhanced');
 })();
+

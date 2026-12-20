@@ -41,7 +41,7 @@
     <link href="/lab/research-lab.css" rel="stylesheet" />
 </head>
 
-<body class="inner-page"><a class="skip-link" href="#main-content">Skip to content</a>
+<body class="inner-page lab-page"><a class="skip-link" href="#main-content">Skip to content</a>
     <!-- Header -->
     <header class="site-header">
         <nav aria-label="Main navigation" class="site-nav"><a class="wordmark"
@@ -60,144 +60,195 @@
             <h1>Systems lab<span class="period">.</span></h1>
             <p>Small browser simulations of agent memory, distributed state and multi-agent coordination based on the <a href="/research/">research papers</a>. These are simplified examples. The notes identify results taken from the original papers.</p>
         </div>
-<nav class="rl-index" aria-label="Lab experiments"><div><h2>Agent memory</h2><a href="#semantic-coherence">Memory coherence <span aria-hidden="true">↘</span></a><a href="#edge-memory">Edge memory placement <span aria-hidden="true">↘</span></a><a href="#distributed-state">Shared state &amp; revocation <span aria-hidden="true">↘</span></a><a href="#source-changes">Source correction &amp; replay <span aria-hidden="true">↘</span></a></div><div><h2>Agent coordination</h2><a href="#handoff">Handoff verification <span aria-hidden="true">↘</span></a><a href="#coordination">Progress &amp; failure detection <span aria-hidden="true">↘</span></a><a href="#workflow-completion">Workflow termination <span aria-hidden="true">↘</span></a></div><div><h2>Systems fundamentals</h2><a href="#lab">Worker failure <span aria-hidden="true">↘</span></a><a href="#quorum">Majority quorum <span aria-hidden="true">↘</span></a></div></nav>
 <noscript><p class="rl-noscript">Enable JavaScript to run the simulations. The paper links and notes are available without it.</p></noscript>
-<section class="rl-experiment" id="semantic-coherence">
-<div class="container rl-layout">
-    <div class="rl-side"><p class="eyebrow">Agent memory</p><h2>Memory coherence</h2>
-        <p class="rl-paper">Paper<br><a href="/research/semantic-coherence/">Semantic Coherence in Agent Memory: A Distributed-Systems Perspective on Consolidation, Forgetting, and Tiered State</a></p>
-        <p class="paper-links rl-paper-links"><a href="/research/semantic-coherence/">Paper &amp; citation ↗</a> <a href="/research/semantic-coherence/paper.pdf">Read PDF ↓</a> <a href="https://publishingindia.com/archive/ijdcc/semantic-coherence-in-agent-memory-a-distributed-systems-perspective-on-consolidation-forgetting-and-tiered-state" rel="noopener noreferrer">Journal ↗</a> <a href="https://doi.org/10.21863/ijdcc/2026.14.1.001" rel="noopener noreferrer">DOI ↗</a> <a href="https://github.com/harshnagoriya/semantic-memory-coherence" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/semantic-memory-coherence/blob/main/paper/citation.bib">BibTeX ↗</a></p></div>
-    <div class="rl-body"><h3>Cached records after a source update</h3><p class="lab-intro">A stored summary and profile both depend on the same source. Update the source and change the read policy to see which cached records can still be returned.</p>
-        <form class="rl-sim" data-model="semantic-coherence">
+<div class="rl-workspace" id="lab-workspace">
+<nav class="rl-index" aria-label="Lab experiments">
+<div class="rl-nav-group"><h2>Agent memory</h2>
+<a href="#semantic-coherence">Memory coherence</a>
+<a href="#edge-memory">Memory placement at the edge</a>
+<a href="#distributed-state">Shared memory revocation</a>
+<a href="#source-changes">Source corrections</a>
+</div>
+<div class="rl-nav-group"><h2>Agent coordination</h2>
+<a href="#handoff">Task handoff</a>
+<a href="#coordination">Progress detection</a>
+<a href="#workflow-completion">Workflow completion</a>
+</div>
+<div class="rl-nav-group"><h2>Systems fundamentals</h2>
+<a href="#lab">Worker failure</a>
+<a href="#quorum">Majority quorum</a>
+<a href="#notes">Engineering notes</a>
+</div>
+</nav>
+<div class="rl-mobile-menu"><label for="rl-select">Experiment</label><select id="rl-select"><optgroup label="Agent memory"><option value="semantic-coherence">Memory coherence</option><option value="edge-memory">Memory placement at the edge</option><option value="distributed-state">Shared memory revocation</option><option value="source-changes">Source corrections</option></optgroup><optgroup label="Agent coordination"><option value="handoff">Task handoff</option><option value="coordination">Progress detection</option><option value="workflow-completion">Workflow completion</option></optgroup><optgroup label="Systems fundamentals"><option value="lab">Worker failure</option><option value="quorum">Majority quorum</option><option value="notes">Engineering notes</option></optgroup></select></div>
+<div class="rl-panels">
+<section class="rl-panel rl-experiment" id="semantic-coherence" aria-labelledby="semantic-coherence-title">
+    <header class="rl-panel-head">
+        <h2 id="semantic-coherence-title" tabindex="-1">Memory coherence</h2>
+        <p class="lab-intro">A stored summary and profile both depend on the same source. Update the source and change the read policy to see which cached records can still be returned.</p>
+    </header>
+    <form class="rl-sim" data-model="semantic-coherence">
             <div class="sim-top"><span class="mono">Simulation</span><button type="reset" class="rl-reset">Reset</button></div>
             <div class="rl-controls"><label class="rl-control"><span>Source version <output data-value="version">2</output></span><input name="version" type="range" min="1" max="5" step="1" value="2" data-unit=""></label><label class="rl-control"><span>Read policy</span><select name="policy"><option value="naive">Serve cached values</option><option value="invalidate" selected>Invalidate known dependents</option><option value="repair">Rebuild known dependents</option></select></label></div>
             <div class="rl-result" aria-live="polite" aria-atomic="true" data-result>
                 <p>Simulation results</p>
             </div>
         </form>
+    <details class="rl-notes">
+        <summary>Model assumptions and research findings</summary>
         <p class="lab-footnote">Both records were built from v1, and the model knows their dependencies. Repairs take effect immediately. The model checks versions, not whether the derived records are semantically accurate.</p>
         <p class="rl-finding">The published paper proposes a lineage-based coherence contract but does not evaluate an implementation.</p>
+    </details>
+    <div class="rl-reference">
+        <p class="rl-paper">Paper</p>
+        <h3><a href="/research/semantic-coherence/">Semantic Coherence in Agent Memory: A Distributed-Systems Perspective on Consolidation, Forgetting, and Tiered State</a></h3>
+        <p class="paper-links rl-paper-links"> <a href="/research/semantic-coherence/paper.pdf">Read PDF ↓</a> <a href="https://publishingindia.com/archive/ijdcc/semantic-coherence-in-agent-memory-a-distributed-systems-perspective-on-consolidation-forgetting-and-tiered-state" rel="noopener noreferrer">Journal ↗</a> <a href="https://doi.org/10.21863/ijdcc/2026.14.1.001" rel="noopener noreferrer">DOI ↗</a> <a href="https://github.com/harshnagoriya/semantic-memory-coherence" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/semantic-memory-coherence/blob/main/paper/citation.bib">BibTeX ↗</a></p>
     </div>
-</div>
 </section>
-<section class="rl-experiment" id="edge-memory">
-<div class="container rl-layout">
-    <div class="rl-side"><p class="eyebrow">Agent memory</p><h2>Memory placement at the edge</h2>
-        <p class="rl-paper">Paper<br><a href="/research/edge-memory/">Memory-Augmented LLM Agents at the Edge: A Survey of Memory Operations, Placement, and Resource Trade-Offs</a></p>
-        <p class="paper-links rl-paper-links"><a href="/research/edge-memory/">Paper &amp; citation ↗</a> <a href="/research/edge-memory/paper.pdf">Read PDF ↓</a> <a href="https://www.publishingindia.com/archive/jnis/memory-augmented-llm-agents-at-the-edge-a-survey-of-memory-operations-placement-and-resource-trade-offs" rel="noopener noreferrer">Journal ↗</a> <a href="https://doi.org/10.21863/jnis/2026.14.2.001" rel="noopener noreferrer">DOI ↗</a> <a href="https://github.com/harshnagoriya/edge-agent-memory-benchmark" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/edge-agent-memory-benchmark/blob/main/paper/citation.bib">BibTeX ↗</a></p></div>
-    <div class="rl-body"><h3>Index placement under a memory limit</h3><p class="lab-intro">Keep the index on the device, cache part of it locally, or use the cloud. Change the memory budget and disconnect the network to see which lookups still work.</p>
-        <form class="rl-sim" data-model="edge-memory">
+<section class="rl-panel rl-experiment" id="edge-memory" aria-labelledby="edge-memory-title">
+    <header class="rl-panel-head">
+        <h2 id="edge-memory-title" tabindex="-1">Memory placement at the edge</h2>
+        <p class="lab-intro">Keep the index on the device, cache part of it locally, or use the cloud. Change the memory budget and disconnect the network to see which lookups still work.</p>
+    </header>
+    <form class="rl-sim" data-model="edge-memory">
             <div class="sim-top"><span class="mono">Simulation</span><button type="reset" class="rl-reset">Reset</button></div>
             <div class="rl-controls"><label class="rl-control"><span>Index placement</span><select name="placement"><option value="local">All local</option><option value="hybrid" selected>25% cached locally</option><option value="remote">Cloud only</option></select></label><label class="rl-control"><span>Index size <output data-value="size">512 MiB</output></span><input name="size" type="range" min="64" max="1024" step="64" value="512" data-unit=" MiB"></label><label class="rl-control"><span>Local budget <output data-value="budget">256 MiB</output></span><input name="budget" type="range" min="64" max="1024" step="64" value="256" data-unit=" MiB"></label><label class="rl-control"><span>Network round trip <output data-value="rtt">80 ms</output></span><input name="rtt" type="range" min="10" max="250" step="10" value="80" data-unit=" ms"></label><label class="rl-check"><input type="checkbox" name="online" checked> <span>Network connected</span></label></div>
             <div class="rl-result" aria-live="polite" aria-atomic="true" data-result>
                 <p>Simulation results</p>
             </div>
         </form>
+    <details class="rl-notes">
+        <summary>Model assumptions and research findings</summary>
         <p class="lab-footnote">Assumptions: a local lookup takes 10 ms. A remote lookup takes 30 ms plus the network round trip. Hybrid placement keeps the full remote index and caches 25% on the device, with a 25% assumed hit rate. The budget covers the semantic index only; model weights, KV cache and energy are excluded. Configurations over budget cannot start. The mean latency excludes unavailable lookups.</p>
         <p class="rl-finding">The published survey covers 46 studies and distinguishes authoritative records from derived semantic memory and runtime caches. The companion scenarios use analytical estimates, not device measurements.</p>
+    </details>
+    <div class="rl-reference">
+        <p class="rl-paper">Paper</p>
+        <h3><a href="/research/edge-memory/">Memory-Augmented LLM Agents at the Edge: A Survey of Memory Operations, Placement, and Resource Trade-Offs</a></h3>
+        <p class="paper-links rl-paper-links"> <a href="/research/edge-memory/paper.pdf">Read PDF ↓</a> <a href="https://www.publishingindia.com/archive/jnis/memory-augmented-llm-agents-at-the-edge-a-survey-of-memory-operations-placement-and-resource-trade-offs" rel="noopener noreferrer">Journal ↗</a> <a href="https://doi.org/10.21863/jnis/2026.14.2.001" rel="noopener noreferrer">DOI ↗</a> <a href="https://github.com/harshnagoriya/edge-agent-memory-benchmark" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/edge-agent-memory-benchmark/blob/main/paper/citation.bib">BibTeX ↗</a></p>
     </div>
-</div>
 </section>
-<section class="rl-experiment" id="distributed-state">
-<div class="container rl-layout">
-    <div class="rl-side"><p class="eyebrow">Agent memory</p><h2>Shared memory revocation</h2>
-        <p class="rl-paper">Paper<br><a href="/research/distributed-state/">Memory as Distributed State in Multi-Agent LLM Systems</a></p>
-        <p class="paper-links rl-paper-links"><a href="/research/distributed-state/">Paper &amp; citation ↗</a> <a href="https://www.researchgate.net/publication/415461413_Memory_as_Distributed_State_in_Multi-Agent_LLM_Systems" rel="noopener noreferrer">Preprint ↗</a> <a href="https://github.com/harshnagoriya/distributed-agent-memory" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/distributed-agent-memory/blob/main/paper/citation.bib">BibTeX ↗</a></p></div>
-    <div class="rl-body"><h3>A delayed write after revocation</h3><p class="lab-intro">The coordinator writes a v2 tombstone for record v1. Replay a delayed v1 write or disconnect the worker before it receives the tombstone.</p>
-        <form class="rl-sim" data-model="distributed-state">
+<section class="rl-panel rl-experiment" id="distributed-state" aria-labelledby="distributed-state-title">
+    <header class="rl-panel-head">
+        <h2 id="distributed-state-title" tabindex="-1">Shared memory revocation</h2>
+        <p class="lab-intro">The coordinator writes a v2 tombstone for record v1. Replay a delayed v1 write or disconnect the worker before it receives the tombstone.</p>
+    </header>
+    <form class="rl-sim" data-model="distributed-state">
             <div class="sim-top"><span class="mono">Simulation</span><button type="reset" class="rl-reset">Reset</button></div>
             <div class="rl-controls"><label class="rl-control"><span>Read/write policy</span><select name="policy"><option value="arrival">Apply writes by arrival</option><option value="version" selected>Reject older generations</option><option value="canonical">Versioned writes + canonical read check</option></select></label><label class="rl-check"><input type="checkbox" name="late" checked> <span>Replay delayed v1 write</span></label><label class="rl-check"><input type="checkbox" name="online" checked> <span>Worker connected during revocation</span></label></div>
             <div class="rl-result" aria-live="polite" aria-atomic="true" data-result>
                 <p>Simulation results</p>
             </div>
         </form>
+    <details class="rl-notes">
+        <summary>Model assumptions and research findings</summary>
         <p class="lab-footnote">The generation of a single record increases monotonically and is trusted. An offline worker misses the tombstone. If the canonical authority cannot be reached, the canonical read check rejects the read. Hiding the record does not erase its stored data.</p>
         <p class="rl-finding">The accepted manuscript describes shared, mutable agent memory in terms of data, control and governance planes.</p>
+    </details>
+    <div class="rl-reference">
+        <p class="rl-paper">Paper</p>
+        <h3><a href="/research/distributed-state/">Memory as Distributed State in Multi-Agent LLM Systems</a></h3>
+        <p class="paper-links rl-paper-links"> <a href="https://www.researchgate.net/publication/415461413_Memory_as_Distributed_State_in_Multi-Agent_LLM_Systems" rel="noopener noreferrer">Preprint ↗</a> <a href="https://github.com/harshnagoriya/distributed-agent-memory" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/distributed-agent-memory/blob/main/paper/citation.bib">BibTeX ↗</a></p>
     </div>
-</div>
 </section>
-<section class="rl-experiment" id="handoff">
-<div class="container rl-layout">
-    <div class="rl-side"><p class="eyebrow">Agent coordination</p><h2>Task handoff</h2>
-        <p class="rl-paper">Paper<br><a href="/research/handoff/">Handoff Correctness in LLM Multi-Agent Systems: Contracts, Authority, and Recovery</a></p>
-        <p class="paper-links rl-paper-links"><a href="/research/handoff/">Paper &amp; citation ↗</a> <a href="/research/handoff/paper.pdf">Read PDF ↓</a> <a href="https://github.com/harshnagoriya/agent-handoff-verification" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/agent-handoff-verification/blob/main/paper/citation.bib">BibTeX ↗</a></p></div>
-    <div class="rl-body"><h3>Checks before committing a worker result</h3><p class="lab-intro">Change the return policy and uncheck any of the required conditions. The two policies show whether the result would be allowed to commit.</p>
-        <form class="rl-sim" data-model="handoff">
+<section class="rl-panel rl-experiment" id="handoff" aria-labelledby="handoff-title">
+    <header class="rl-panel-head">
+        <h2 id="handoff-title" tabindex="-1">Task handoff</h2>
+        <p class="lab-intro">Change the return policy and uncheck any of the required conditions. The two policies show whether the result would be allowed to commit.</p>
+    </header>
+    <form class="rl-sim" data-model="handoff">
             <div class="sim-top"><span class="mono">Simulation</span><button type="reset" class="rl-reset">Reset</button></div>
             <div class="rl-controls"><label class="rl-control"><span>Return policy</span><select name="policy"><option value="trust">Trust completion message</option><option value="verify" selected>Validate contract + deduplicate</option></select></label><label class="rl-check"><input type="checkbox" name="owner" checked> <span>Ownership token is current</span></label><label class="rl-check"><input type="checkbox" name="generation" checked> <span>Inputs use current generations</span></label><label class="rl-check"><input type="checkbox" name="authority" checked> <span>Required authority is still valid</span></label><label class="rl-check"><input type="checkbox" name="postcondition" checked> <span>Task postcondition is satisfied</span></label><label class="rl-check"><input type="checkbox" name="duplicate"> <span>Request already committed</span></label></div>
             <div class="rl-result" aria-live="polite" aria-atomic="true" data-result>
                 <p>Simulation results</p>
             </div>
         </form>
+    <details class="rl-notes">
+        <summary>Model assumptions and research findings</summary>
         <p class="lab-footnote">This example checks four return conditions and an idempotency key. A verified duplicate produces no additional effect. The other checks run before any new commit. The simulation does not call external tools.</p>
         <p class="rl-finding">The accepted survey defines a nine-field handoff model. The companion simulator varies eight return checks, more than this browser example.</p>
+    </details>
+    <div class="rl-reference">
+        <p class="rl-paper">Paper</p>
+        <h3><a href="/research/handoff/">Handoff Correctness in LLM Multi-Agent Systems: Contracts, Authority, and Recovery</a></h3>
+        <p class="paper-links rl-paper-links"> <a href="/research/handoff/paper.pdf">Read PDF ↓</a> <a href="https://github.com/harshnagoriya/agent-handoff-verification" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/agent-handoff-verification/blob/main/paper/citation.bib">BibTeX ↗</a></p>
     </div>
-</div>
 </section>
-<section class="rl-experiment" id="coordination">
-<div class="container rl-layout">
-    <div class="rl-side"><p class="eyebrow">Agent coordination</p><h2>Progress detection</h2>
-        <p class="rl-paper">Paper<br><a href="/research/coordination/">Coordination Reliability in LLM Multi-Agent Systems: Progress, Failure Detection, Recovery, and Termination</a></p>
-        <p class="paper-links rl-paper-links"><a href="/research/coordination/">Paper &amp; citation ↗</a> <a href="/research/coordination/paper.pdf">Read PDF ↓</a> <a href="https://github.com/harshnagoriya/multi-agent-coordination-reliability" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/multi-agent-coordination-reliability/blob/main/paper/citation.bib">BibTeX ↗</a></p></div>
-    <div class="rl-body"><h3>Messages and completed work</h3><p class="lab-intro">Select a worker trace and advance the observation tick. A worker may keep sending messages without finishing any work, while a slow worker may make progress without frequent messages.</p>
-        <form class="rl-sim" data-model="coordination">
+<section class="rl-panel rl-experiment" id="coordination" aria-labelledby="coordination-title">
+    <header class="rl-panel-head">
+        <h2 id="coordination-title" tabindex="-1">Progress detection</h2>
+        <p class="lab-intro">Select a worker trace and advance the observation tick. A worker may keep sending messages without finishing any work, while a slow worker may make progress without frequent messages.</p>
+    </header>
+    <form class="rl-sim" data-model="coordination">
             <div class="sim-top"><span class="mono">Simulation</span><button type="reset" class="rl-reset">Reset</button></div>
             <div class="rl-controls"><label class="rl-control"><span>Execution trace</span><select name="scenario"><option value="healthy">Regular progress</option><option value="slow">Slow but valid work</option><option value="chatter" selected>Messages without progress</option><option value="silent">Silent worker</option><option value="cycle">Cyclic delegation</option></select></label><label class="rl-control"><span>Monitor</span><select name="policy"><option value="messages">Last message</option><option value="progress" selected>Last progress witness</option></select></label><label class="rl-control"><span>Observation tick <output data-value="tick">9</output></span><input name="tick" type="range" min="0" max="18" step="1" value="9" data-unit=""></label><label class="rl-control"><span>Inactivity threshold <output data-value="timeout">5 ticks</output></span><input name="timeout" type="range" min="2" max="12" step="1" value="5" data-unit=" ticks"></label></div>
             <div class="rl-result" aria-live="polite" aria-atomic="true" data-result>
                 <p>Simulation results</p>
             </div>
         </form>
+    <details class="rl-notes">
+        <summary>Model assumptions and research findings</summary>
         <p class="lab-footnote">The traces are synthetic and deterministic. Regular work advances every 3 ticks and slow work every 8. Chatter and delegation cycles send a message each tick after the first without completing work. A timeout raises a suspicion. It does not establish that a worker has failed or deadlocked.</p>
         <p class="rl-finding">The accepted paper covers progress witnesses, failure detection, recovery and termination. The synthetic monitor was developed after acceptance.</p>
+    </details>
+    <div class="rl-reference">
+        <p class="rl-paper">Paper</p>
+        <h3><a href="/research/coordination/">Coordination Reliability in LLM Multi-Agent Systems: Progress, Failure Detection, Recovery, and Termination</a></h3>
+        <p class="paper-links rl-paper-links"> <a href="/research/coordination/paper.pdf">Read PDF ↓</a> <a href="https://github.com/harshnagoriya/multi-agent-coordination-reliability" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/multi-agent-coordination-reliability/blob/main/paper/citation.bib">BibTeX ↗</a></p>
     </div>
-</div>
 </section>
-<section class="rl-experiment" id="source-changes">
-<div class="container rl-layout">
-    <div class="rl-side"><p class="eyebrow">Agent memory</p><h2>Source corrections</h2>
-        <p class="rl-paper">Paper<br><a href="/research/source-changes/">When a Source Changes: Correcting Agent Memory and Validating Delegated Results</a></p>
-        <p class="paper-links rl-paper-links"><a href="/research/source-changes/">Paper &amp; citation ↗</a> <a href="/research/source-changes/paper.pdf">Read PDF ↓</a> <a href="https://github.com/harshnagoriya/agent-memory-replay" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/agent-memory-replay/blob/main/paper/citation.bib">BibTeX ↗</a></p></div>
-    <div class="rl-body"><h3>A worker returns with outdated inputs</h3><p class="lab-intro">A source field changes while the worker still has v1. Compare invalidation of the whole item with invalidation of individual units. Remove the dependency from the model to see which stale data passes the checks.</p>
-        <form class="rl-sim" data-model="source-changes">
+<section class="rl-panel rl-experiment" id="source-changes" aria-labelledby="source-changes-title">
+    <header class="rl-panel-head">
+        <h2 id="source-changes-title" tabindex="-1">Source corrections</h2>
+        <p class="lab-intro">A source field changes while the worker still has v1. Compare invalidation of the whole item with invalidation of individual units. Remove the dependency from the model to see which stale data passes the checks.</p>
+    </header>
+    <form class="rl-sim" data-model="source-changes">
             <div class="sim-top"><span class="mono">Simulation</span><button type="reset" class="rl-reset">Reset</button></div>
             <div class="rl-controls"><label class="rl-control"><span>Invalidation scope</span><select name="granularity"><option value="item">Whole memory item</option><option value="unit" selected>Individual dependent unit</option></select></label><label class="rl-check"><input type="checkbox" name="lineage" checked> <span>Direct dependency is recorded</span></label><label class="rl-check"><input type="checkbox" name="validate" checked> <span>Validate returned input generations</span></label></div>
             <div class="rl-result" aria-live="polite" aria-atomic="true" data-result>
                 <p>Simulation results</p>
             </div>
         </form>
+    <details class="rl-notes">
+        <summary>Model assumptions and research findings</summary>
         <p class="lab-footnote">The source field is at generation v2, but the worker used v1. One unit depends on that field; the other does not. If the direct dependency is missing, neither invalidation nor result validation can see it in this model.</p>
         <p class="rl-finding">In 480 scripted scenarios reported in the manuscript, complete lineage prevented stale reads. When each direct link had a 0.10 probability of omission, 17 of 265 accepted results used stale inputs. These figures come from the manuscript's experiments.</p>
+    </details>
+    <div class="rl-reference">
+        <p class="rl-paper">Paper</p>
+        <h3><a href="/research/source-changes/">When a Source Changes: Correcting Agent Memory and Validating Delegated Results</a></h3>
+        <p class="paper-links rl-paper-links"> <a href="/research/source-changes/paper.pdf">Read PDF ↓</a> <a href="https://github.com/harshnagoriya/agent-memory-replay" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/agent-memory-replay/blob/main/paper/citation.bib">BibTeX ↗</a></p>
     </div>
-</div>
 </section>
-<section class="rl-experiment" id="workflow-completion">
-<div class="container rl-layout">
-    <div class="rl-side"><p class="eyebrow">Agent coordination</p><h2>Workflow completion</h2>
-        <p class="rl-paper">Paper<br><a href="/research/workflow-completion/">When Is a Delegated Agent Workflow Finished? Detecting Completion from Delayed Task Reports</a></p>
-        <p class="paper-links rl-paper-links"><a href="/research/workflow-completion/">Paper &amp; citation ↗</a> <a href="/research/workflow-completion/paper.pdf">Read PDF ↓</a> <a href="https://github.com/harshnagoriya/delegated-workflow-simulator" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/delegated-workflow-simulator/blob/main/paper/citation.bib">BibTeX ↗</a></p></div>
-    <div class="rl-body"><h3>The child finishes after the parent</h3><p class="lab-intro">The root task spawns a child and finishes at tick 2. The child finishes at tick 6. Delay either completion report and watch when the visible-list and parent-first rules stop.</p>
-        <form class="rl-sim" data-model="workflow-completion">
+<section class="rl-panel rl-experiment" id="workflow-completion" aria-labelledby="workflow-completion-title">
+    <header class="rl-panel-head">
+        <h2 id="workflow-completion-title" tabindex="-1">Workflow completion</h2>
+        <p class="lab-intro">The root task spawns a child and finishes at tick 2. The child finishes at tick 6. Delay either completion report and watch when the visible-list and parent-first rules stop.</p>
+    </header>
+    <form class="rl-sim" data-model="workflow-completion">
             <div class="sim-top"><span class="mono">Simulation</span><button type="reset" class="rl-reset">Reset</button></div>
             <div class="rl-controls"><label class="rl-control"><span>Parent report delay <output data-value="parent">1 ticks</output></span><input name="parent" type="range" min="0" max="12" step="1" value="1" data-unit=" ticks"></label><label class="rl-control"><span>Child report delay <output data-value="child">3 ticks</output></span><input name="child" type="range" min="0" max="12" step="1" value="3" data-unit=" ticks"></label><label class="rl-control"><span>Supervisor observation tick <output data-value="tick">4</output></span><input name="tick" type="range" min="0" max="18" step="1" value="4" data-unit=""></label></div>
             <div class="rl-result" aria-live="polite" aria-atomic="true" data-result>
                 <p>Simulation results</p>
             </div>
         </form>
+    <details class="rl-notes">
+        <summary>Model assumptions and research findings</summary>
         <p class="lab-footnote">There is one root and one child, and no reports are lost. The parent reports the exact child count. The visible-list rule ignores that count and handles the root report before the child is registered. Parent-first accounting holds early child reports until the parent report arrives. Completion establishes that execution finished, not that the answer is correct.</p>
         <p class="rl-finding">In the manuscript, the empty visible-list rule stopped early in 531 of 1,536 schedules when reports were reliably delivered with delays of up to 48 ticks. Parent-first accounting prevented all of those early stops under the same conditions.</p>
+    </details>
+    <div class="rl-reference">
+        <p class="rl-paper">Paper</p>
+        <h3><a href="/research/workflow-completion/">When Is a Delegated Agent Workflow Finished? Detecting Completion from Delayed Task Reports</a></h3>
+        <p class="paper-links rl-paper-links"> <a href="/research/workflow-completion/paper.pdf">Read PDF ↓</a> <a href="https://github.com/harshnagoriya/delegated-workflow-simulator" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/delegated-workflow-simulator/blob/main/paper/citation.bib">BibTeX ↗</a></p>
     </div>
-</div>
 </section>
-        <section class="lab-section" id="lab">
-            <div class="container">
-                <div class="section-side"><span class="eyebrow">SYSTEMS FUNDAMENTALS</span>
-                    <h2 class="section-title">Worker failure</h2>
-                    <p class="side-note">Load balancing across three workers.</p>
-                </div>
-                <div class="lab-body">
-                    <h3>What happens when a worker fails?</h3>
-                    <p class="lab-intro">Take a worker offline or increase the request rate until the remaining workers run out of capacity.</p>
-                    <div class="sim" id="sim">
+<section class="rl-panel lab-section" id="lab" aria-labelledby="lab-title">
+    <header class="rl-panel-head">
+        <h2 id="lab-title" tabindex="-1">Worker failure</h2>
+        <p class="lab-intro">Take a worker offline or increase the request rate until the remaining workers run out of capacity.</p>
+    </header>
+    <div class="sim" id="sim">
                         <div class="sim-top"><span class="mono">routing / sandbox</span><span aria-live="polite"
                                 class="sim-state" id="sim-state">All workers healthy</span></div>
                         <div class="topology">
@@ -245,22 +296,15 @@
                         <p aria-live="polite" class="sim-explanation" id="sim-explanation">All requests fit within
                             available capacity.</p>
                     </div>
-                    <p class="lab-footnote">Click a worker to change its health status. Each handles up to 60 requests/s, failures are detected immediately, and there are no queues or retries. The model uses neither live EC2 data nor an exact AWS load balancer implementation. <a
-                            href="https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html">ELB
-                            documentation ↗</a></p>
-                </div>
-            </div>
-        </section>
-        <section id="quorum">
-            <div class="container">
-                <div class="section-side">
-                    <h2 class="section-title">Majority quorum</h2>
-                    <p class="side-note">Five replicas, three required.</p>
-                </div>
-                <div>
-                    <h3>Replica availability</h3>
-                    <p class="quorum-copy">Take replicas offline and check whether at least three remain reachable.</p>
-                    <div class="quorum-lab">
+    <details class="rl-notes"><summary>Model assumptions</summary><p class="lab-footnote">Click a worker to change its health status. Each handles up to 60 requests/s, failures are detected immediately, and there are no queues or retries. The model uses neither live EC2 data nor an exact AWS load balancer implementation. <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html">ELB
+                            documentation ↗</a></p></details>
+</section>
+<section class="rl-panel" id="quorum" aria-labelledby="quorum-title">
+    <header class="rl-panel-head">
+        <h2 id="quorum-title" tabindex="-1">Majority quorum</h2>
+        <p class="lab-intro">Five replicas, three required. Take replicas offline and check whether at least three remain reachable.</p>
+    </header>
+    <div class="quorum-lab">
                         <div class="quorum-grid"><button aria-pressed="true" class="qnode" type="button">R1 /
                                 UP</button><button aria-pressed="true" class="qnode" type="button">R2 /
                                 UP</button><button aria-pressed="true" class="qnode" type="button">R3 /
@@ -271,24 +315,20 @@
                         <p class="quorum-copy" id="qcopy">A majority of replicas is reachable.</p>
                         <div class="sim-buttons"><button id="qreset" type="button">Restore replicas</button></div>
                     </div>
-                    <p class="lab-footnote">This model checks availability. A reachable majority alone does not establish election, consistency or commit safety. It omits network delays, partitions and log replication.</p>
-                </div>
-            </div>
-        </section>
-        <section id="notes">
-            <div class="container">
-                <h2 class="section-title">Engineering notes</h2>
-                <div>
-                    <details class="technical-note">
+    <details class="rl-notes"><summary>Model assumptions</summary><p class="lab-footnote">This model checks availability. A reachable majority alone does not establish election, consistency or commit safety. It omits network delays, partitions and log replication.</p></details>
+</section>
+<section class="rl-panel" id="notes" aria-labelledby="notes-title">
+    <header class="rl-panel-head"><h2 id="notes-title" tabindex="-1">Engineering notes</h2></header>
+    <details class="technical-note">
                         <summary><span>Capacity after a worker failure</span></summary>
                         <p>Three workers at 60 requests/s each provide 180 requests/s of aggregate capacity. At 150
                             requests/s, losing one worker leaves 120 requests/s of capacity and 30 requests/s unserved.
                         </p>
                         <p>The model omits queues, retries and health-check delays.</p>
                     </details>
-                </div>
-            </div>
-        </section>
+</section>
+</div>
+</div>
     </main>
     <footer class="footer">
         <div class="container">
@@ -310,3 +350,4 @@
 </body>
 
 </html>
+
