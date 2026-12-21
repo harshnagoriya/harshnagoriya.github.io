@@ -1,0 +1,23 @@
+.hero-portrait {
+    width: min(230px, 62%);
+    aspect-ratio: 1;
+    border: 1px solid #698099;
+    border-radius: 50%;
+    padding: 8px;
+    background: #172536;
+    box-shadow: 0 12px 24px rgba(12, 25, 38, .4)
+}
+
+.hero-portrait img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    background: #23374c
+}
+
+@media (max-width: 640px) {
+    .hero-portrait {
+        width: 155px
+    }
+}

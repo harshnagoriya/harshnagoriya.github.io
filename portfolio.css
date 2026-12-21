@@ -1459,28 +1459,6 @@ main {
     z-index: -1
 }
 
-.hero-portrait {
-    width: min(230px, 62%);
-    border: 1px solid #698099;
-    padding: 8px;
-    background: #172536;
-    box-shadow: 16px 16px 0 #0c1926
-}
-
-.hero-portrait img {
-    aspect-ratio: 1;
-    object-fit: cover;
-    background: #23374c
-}
-
-.hero-portrait figcaption {
-    color: #a8b8c9;
-    font: 10px/1.5 var(--mono);
-    padding: 8px 1px 0;
-    display: flex;
-    justify-content: space-between
-}
-
 .hero-visual .diagram-caption {
     position: absolute;
     bottom: 0;
@@ -1828,10 +1806,6 @@ main {
 
     .hero-visual {
         min-height: 235px
-    }
-
-    .hero-portrait {
-        width: 155px
     }
 
     .hero-bottom {
