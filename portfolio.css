@@ -1891,3 +1891,20 @@ main {
 .paper-landing .copy-citation { cursor: pointer; margin-bottom: .75rem; }
 .paper-header h3 a { color: inherit; text-decoration: none; }
 .paper-header h3 a:hover, .paper-header h3 a:focus-visible { text-decoration: underline; }
+
+/* Compact site-wide visit total. */
+.footer .visitor-count {
+    margin-inline-start: auto;
+    color: var(--muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.footer .visitor-count[hidden] { display: none; }
+@media (max-width: 740px) {
+    .footer .visitor-count {
+        display: inline-block;
+        margin: 10px 16px 0 0;
+        vertical-align: middle;
+    }
+}
