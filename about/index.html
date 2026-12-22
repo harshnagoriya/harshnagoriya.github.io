@@ -38,6 +38,49 @@
     <!-- Structured data -->
 
     <link href="/portfolio.css" rel="stylesheet" />
+    <style>
+        .about-lead { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+        .contact-chat { position: relative; flex: 0 0 auto; }
+        .chat-launcher { position: relative; display: grid; place-items: center; width: 58px; height: 58px; padding: 0; border-radius: 50%; border: 1px solid #ff9900; background: #ff9900; color: #202b38; }
+        .chat-launcher:hover { background: #ffb457; border-color: #ffb457; }
+        .chat-bubble-icon { position: relative; display: flex; gap: 3px; align-items: center; justify-content: center; width: 27px; height: 22px; border: 2px solid currentColor; border-radius: 8px; }
+        .chat-bubble-icon::after { content: ""; position: absolute; left: 4px; bottom: -5px; width: 7px; height: 7px; border: solid currentColor; border-width: 0 0 2px 2px; transform: skewY(-25deg); background: #ff9900; }
+        .chat-launcher:hover .chat-bubble-icon::after { background: #ffb457; }
+        .chat-bubble-icon i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
+        .chat-launcher-title { position: absolute; bottom: -22px; white-space: nowrap; font-size: 12px; color: var(--muted); }
+        .chat-panel { position: absolute; z-index: 20; right: 0; top: calc(100% + 27px); width: min(354px, calc(100vw - 40px)); max-height: min(660px, calc(100dvh - 100px)); display: flex; flex-direction: column; background: var(--paper); color: var(--text); border: 1px solid var(--rule); border-radius: 15px; box-shadow: 0 12px 36px #0003; overflow: hidden; }
+        .chat-panel[hidden], .chat-panel [hidden] { display: none !important; }
+        .chat-header { flex: 0 0 auto; display: flex; align-items: center; gap: 12px; padding: 14px 15px; background: var(--panel); border-bottom: 1px solid var(--rule); }
+        .chat-header img { flex: 0 0 39px; width: 39px; height: 39px; border-radius: 50%; object-fit: cover; background: var(--soft); }
+        .chat-header h2 { font-size: 16px; font-weight: 650; line-height: 1.3; margin: 0; }
+        .page-lead .chat-header p { font-size: 12px; color: var(--muted); margin: 1px 0 0; }
+        .chat-close { margin-left: auto; border: 0; background: transparent; color: var(--muted); font-size: 26px; line-height: 1; padding: 5px 8px; border-radius: 50%; }
+        .chat-close:hover { color: var(--orange); }
+        .chat-body { overflow-y: auto; overscroll-behavior: contain; padding: 15px; }
+        .chat-intro { width: fit-content; max-width: 94%; background: var(--panel); color: var(--ink); border: 1px solid var(--rule); border-radius: 11px 11px 11px 3px; padding: 10px 12px; font-size: 14px; margin-bottom: 16px; }
+        .chat-form { display: grid; gap: 10px; }
+        .chat-field label { display: block; margin-bottom: 4px; color: var(--ink); font-size: 13px; font-weight: 600; }
+        .chat-field input, .chat-field textarea { display: block; width: 100%; min-width: 0; padding: 9px 11px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--text); font: inherit; font-size: 16px; line-height: 1.4; }
+        .chat-field textarea { resize: vertical; min-height: 94px; max-height: 200px; }
+        .chat-field input::placeholder, .chat-field textarea::placeholder { color: var(--muted); }
+        .chat-verify:empty { display: none; }
+        .chat-send { background: #ff9900; color: #202b38; border: 1px solid #ff9900; padding: 9px 14px; border-radius: 6px; min-height: 41px; font-weight: 650; font-size: 14px; }
+        .chat-send:hover:not(:disabled) { background: #ffb457; }
+        .chat-send:disabled { opacity: .55; cursor: not-allowed; }
+        .page-lead .chat-form-note { color: var(--muted); font-size: 12px; line-height: 1.4; }
+        .page-lead .chat-status { color: var(--muted); font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
+        .page-lead .chat-status.error { color: var(--bad); }
+        .page-lead .chat-status.success { color: var(--good); }
+        .chat-honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+        @media (max-width: 640px) {
+            .about-lead { gap: 14px; }
+            .chat-launcher { width: 51px; height: 51px; }
+            .chat-panel { position: fixed; top: max(12px, env(safe-area-inset-top)); right: 12px; width: min(354px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); }
+            .chat-body { overflow-y: auto; }
+        }
+        @media (prefers-reduced-motion: reduce) { .chat-launcher, .chat-panel { transition: none; } }
+        @media print { .contact-chat { display: none; } }
+    </style>
 </head>
 
 <body class="inner-page"><a class="skip-link" href="#main-content">Skip to content</a>
@@ -55,8 +98,34 @@
     </header>
     <!-- Hero Section -->
     <main id="main-content">
-        <div class="page-lead">
+        <div class="page-lead about-lead">
             <h1>About<span class="period">.</span></h1>
+            <div class="contact-chat">
+                <button type="button" class="chat-launcher" id="chat-launcher" aria-label="Message Harsh" aria-controls="chat-panel" aria-expanded="false" title="Message Harsh">
+                    <span class="chat-bubble-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="chat-launcher-title" aria-hidden="true">Message</span>
+                </button>
+                <div class="chat-panel" id="chat-panel" role="dialog" aria-labelledby="chat-title" hidden>
+                    <div class="chat-header">
+                        <img src="/assets/img/index.png" alt="" width="39" height="39">
+                        <div><h2 id="chat-title">Harsh Nagoriya</h2><p>Replies by email</p></div>
+                        <button type="button" class="chat-close" id="chat-close" aria-label="Close message form">×</button>
+                    </div>
+                    <div class="chat-body">
+                        <p class="chat-intro">Hi! Leave me a message.</p>
+                        <form id="chat-form" class="chat-form">
+                            <div class="chat-field"><label for="chat-name">Name</label><input id="chat-name" name="name" autocomplete="name" maxlength="100" placeholder="Your name" required></div>
+                            <div class="chat-field"><label for="chat-email">Email</label><input id="chat-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></div>
+                            <div class="chat-field"><label for="chat-message">Message</label><textarea id="chat-message" name="message" rows="4" maxlength="4000" placeholder="Write a message…" required></textarea></div>
+                            <div class="chat-honeypot" aria-hidden="true"><label for="chat-website">Website</label><input id="chat-website" name="website" autocomplete="off" tabindex="-1"></div>
+                            <div id="chat-verify" class="chat-verify"></div>
+                            <button id="chat-send" class="chat-send" type="submit" disabled>Send message</button>
+                            <p class="chat-status" id="chat-status" role="status" aria-live="polite">Connecting…</p>
+                            <p class="chat-form-note">Prefer email? <a href="mailto:me@harshnagoriya.dev">Email directly</a>.</p>
+                        </form>
+                    </div>
+                </div>
+            </div>
         </div>
         <section class="education-section" id="education">
             <div class="container">
@@ -176,6 +245,123 @@
                 autocomplete="off" id="terminal-input" spellcheck="false" /></form>
     </dialog>
     <script defer="" src="/portfolio.js"></script>
+    <script>
+        (() => {
+            'use strict';
+            const $ = id => document.getElementById(id);
+            const launcher = $('chat-launcher');
+            const panel = $('chat-panel');
+            const form = $('chat-form');
+            const send = $('chat-send');
+            const status = $('chat-status');
+            let configPromise, widgetId, token = '', busy = false;
+            function message(text, kind = '') {
+                status.textContent = text;
+                status.className = 'chat-status' + (kind ? ' ' + kind : '');
+                status.hidden = !text;
+            }
+            function updateButton() {
+                send.disabled = busy || !token;
+                send.textContent = busy ? 'Sending…' : 'Send message';
+            }
+            function resetChallenge() {
+                token = '';
+                updateButton();
+                if (widgetId != null && window.turnstile) window.turnstile.reset(widgetId);
+            }
+            function loadTurnstile() {
+                if (window.turnstile) return Promise.resolve();
+                return new Promise((resolve, reject) => {
+                    const script = document.createElement('script');
+                    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+                    script.async = true;
+                    script.addEventListener('load', resolve, {once: true});
+                    script.addEventListener('error', () => { script.remove(); reject(new Error('Verification unavailable')); }, {once: true});
+                    document.head.append(script);
+                });
+            }
+            async function connect() {
+                if (configPromise) return configPromise;
+                message('Connecting…');
+                configPromise = (async () => {
+                    try {
+                        const response = await fetch('/api/contact', {headers: {'Accept': 'application/json'}, cache: 'no-store'});
+                        if (!response.ok) throw new Error('Contact service unavailable');
+                        const config = await response.json();
+                        if (typeof config.siteKey !== 'string' || !config.siteKey) throw new Error('Contact service unavailable');
+                        await loadTurnstile();
+                        await new Promise(resolve => window.turnstile.ready(resolve));
+                        widgetId = window.turnstile.render('#chat-verify', {
+                            sitekey: config.siteKey,
+                            action: 'contact',
+                            theme: document.documentElement.dataset.theme || 'auto',
+                            size: 'flexible',
+                            appearance: 'interaction-only',
+                            callback(value) { token = value; updateButton(); if (!busy && !status.classList.contains('success')) message(''); },
+                            'expired-callback'() { token = ''; updateButton(); message('Refreshing verification…'); resetChallenge(); },
+                            'error-callback'() { token = ''; updateButton(); message('Verification unavailable. Reopen the form to retry, or email directly.', 'error'); return true; }
+                        });
+                    } catch (_) {
+                        configPromise = null;
+                        message('Messaging is unavailable right now. Please email directly.', 'error');
+                    }
+                })();
+                return configPromise;
+            }
+            function open() {
+                panel.hidden = false;
+                launcher.setAttribute('aria-expanded', 'true');
+                $('chat-name').focus({preventScroll: true});
+                if (widgetId != null && !token && !busy) resetChallenge();
+                connect();
+            }
+            function close(restoreFocus = true) {
+                panel.hidden = true;
+                launcher.setAttribute('aria-expanded', 'false');
+                if (restoreFocus) launcher.focus();
+            }
+            launcher.addEventListener('click', () => panel.hidden ? open() : close());
+            $('chat-close').addEventListener('click', () => close());
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape' && !panel.hidden) { event.preventDefault(); close(); }
+            });
+            document.addEventListener('click', event => {
+                if (!panel.hidden && !panel.contains(event.target) && !launcher.contains(event.target)) close(false);
+            });
+            form.addEventListener('submit', async event => {
+                event.preventDefault();
+                if (busy || !token || !form.reportValidity()) return;
+                const data = {
+                    name: $('chat-name').value.trim(),
+                    email: $('chat-email').value.trim(),
+                    message: $('chat-message').value.trim(),
+                    website: $('chat-website').value,
+                    token
+                };
+                if (!data.name || !data.message) { message('Enter your name and a message.', 'error'); return; }
+                busy = true;
+                updateButton();
+                message('');
+                try {
+                    const response = await fetch('/api/contact', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+                        cache: 'no-store',
+                        body: JSON.stringify(data)
+                    });
+                    const reply = await response.json().catch(() => ({ok: false}));
+                    if (!response.ok || reply.ok !== true) throw new Error(typeof reply.error === 'string' ? reply.error : 'Message could not be sent. Please try again.');
+                    form.reset();
+                    message('Message sent. Thanks for reaching out!', 'success');
+                } catch (error) {
+                    message(error.message && error.message.length < 160 ? error.message : 'Message could not be sent. Please try again.', 'error');
+                } finally {
+                    busy = false;
+                    resetChallenge();
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>
