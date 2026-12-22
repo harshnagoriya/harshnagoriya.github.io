@@ -1,227 +1,398 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta name="robots" content="noindex, nofollow">
-    <title>📱 Instagram Analyzer - Harsh Nagoriya</title>
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Compare Instagram followers and following from your exported JSON files, entirely in your browser.">
+    <meta name="theme-color" content="#232f3e">
+    <title>Instagram Analyzer | Harsh Nagoriya</title>
+    <link rel="icon" type="image/png" href="/assets/img/photo_for_icon.png">
+    <link rel="stylesheet" href="/portfolio.css">
     <style>
-        @font-face {
-            font-family: 'Amazon Ember';
-            src: url('https://m.media-amazon.com/images/G/01/AmazonUI/fonts/amazon-ember/AmazonEmber_W_Rg.woff2') format('woff2');
-            font-weight: normal;
-            font-style: normal;
-        }
-        @font-face {
-            font-family: 'Amazon Ember';
-            src: url('https://m.media-amazon.com/images/G/01/AmazonUI/fonts/amazon-ember/AmazonEmber_W_Bd.woff2') format('woff2');
-            font-weight: bold;
-            font-style: normal;
-        }
-        :root {
-            --primary-color: #232f3e;
-            --secondary-color: #ff9900;
-            --text-color: #232f3e;
-            --light-bg: #f8f9fa;
-            --link-color: #0073bb;
-            --link-hover: #ec7211;
-            --heading-color: #232f3e;
-            --border-color: #eaeded;
-            --button-text: #ffffff;
-            --hover-bg: #31465f;
-        }
-        body { 
-            font-family: "Amazon Ember", "Helvetica Neue", Roboto, Arial, sans-serif; 
-            padding: 60px 20px; 
-            background: linear-gradient(135deg, var(--primary-color) 0%, #31465f 100%);
-            color: var(--text-color);
-            margin: 0;
-            min-height: 100vh;
-        }
-        .container { 
-            max-width: 500px; 
-            margin: 0 auto; 
-            background: white; 
-            padding: 30px; 
-            border-radius: 6px;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 1px 1px 0 rgba(0,28,36,.1), 0 1px 3px 1px rgba(0,28,36,.1);
-        }
-        h2 {
-            color: var(--heading-color);
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 30px;
-            font-size: 32px;
-        }
-        input[type="file"] { 
-            width: 100%; 
-            padding: 12px; 
-            margin: 8px 0 20px 0; 
-            border: 2px dashed var(--secondary-color); 
-            border-radius: 2px; 
-            box-sizing: border-box;
-            font-family: inherit;
-            background: #fff;
-        }
-        label { 
-            font-weight: 600; 
-            color: var(--heading-color);
-            display: block;
-            margin-bottom: 5px;
-        }
-        button { 
-            width: 100%; 
-            padding: 12px 24px; 
-            background: var(--secondary-color); 
-            color: var(--button-text); 
-            border: none; 
-            border-radius: 2px; 
-            font-size: 16px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s ease-in-out;
-            margin-bottom: 10px;
-            font-family: inherit;
-        }
-        button:hover {
-            background: var(--link-hover);
-        }
-        .result { 
-            margin-top: 30px;
-            padding: 20px;
-            background: #fff;
-            border-radius: 6px;
-            border: 1px solid var(--border-color);
-            box-shadow: 0 1px 1px 0 rgba(0,28,36,.1), 0 1px 3px 1px rgba(0,28,36,.1);
-            display: none;
-        }
-        .result.show {
-            display: block;
-        }
-        .red { color: #d13212; font-weight: 500; }
-        .red a { color: #d13212; text-decoration: none; }
-        .red a:hover { text-decoration: underline; }
-        .green { color: #037f0c; font-weight: 500; }
-        .green a { color: #037f0c; text-decoration: none; }
-        .green a:hover { text-decoration: underline; }
-        .section { 
-            margin: 20px 0 15px 0; 
-            font-weight: 700;
-            font-size: 18px;
-            color: var(--heading-color);
-        }
-        ol {
-            padding-left: 20px;
-            line-height: 1.6;
-        }
-        ol li {
-            margin-bottom: 8px;
-        }
-        .back-link {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        .back-link a {
-            color: var(--link-color);
-            text-decoration: none;
-            font-weight: 500;
-        }
-        .back-link a:hover {
-            color: var(--link-hover);
-            text-decoration: underline;
+        .analyzer-shell { max-width: var(--width); margin: auto; padding: 0 28px 64px; }
+        .analyzer-lead { padding-bottom: 38px; }
+        .analyzer-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 36px; align-items: start; }
+        .analyzer-instructions { border-top: 1px solid var(--rule); padding-top: 22px; }
+        .analyzer-shell h2 { font-size: 21px; letter-spacing: -.025em; }
+        .analyzer-instructions ol { margin: 16px 0 14px; padding-left: 1.35em; }
+        .analyzer-instructions li { margin-bottom: 12px; padding-left: 4px; }
+        .analyzer-instructions p, .analyzer-hint { color: var(--muted); font-size: 14px; }
+        .analyzer-shell code { font: .87em var(--mono); overflow-wrap: anywhere; }
+        .analyzer-panel { background: var(--panel); border: 1px solid var(--rule); padding: 26px; min-width: 0; }
+        .analyzer-panel > p { margin-top: 6px; color: var(--muted); font-size: 14px; }
+        .analyzer-fields { display: grid; gap: 20px; margin: 24px 0; }
+        .analyzer-field { min-width: 0; }
+        .analyzer-field label { font-size: 15px; color: var(--ink); font-weight: 650; display: block; margin-bottom: 3px; }
+        .analyzer-field input { display: block; width: 100%; min-width: 0; margin: 10px 0 0; padding: 10px; background: var(--paper); color: var(--text); border: 1px dashed var(--rule); border-radius: 0; font-size: 14px; }
+        .analyzer-field input::file-selector-button { font: inherit; font-weight: 600; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); padding: 7px 11px; margin-right: 10px; cursor: pointer; }
+        .analyzer-file-status { margin-top: 5px; font-size: 13px; overflow-wrap: anywhere; color: var(--muted); }
+        .analyzer-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .analyzer-button { background: var(--paper); border: 1px solid var(--rule); color: var(--ink); padding: 9px 17px; font-size: 14px; font-weight: 600; min-height: 42px; border-radius: 0; }
+        .analyzer-button:hover:not(:disabled) { border-color: var(--orange); color: var(--orange); }
+        .analyzer-button.primary { background: #ff9900; border-color: #ff9900; color: #202b38; }
+        .analyzer-button.primary:hover:not(:disabled) { background: #ffb457; border-color: #ffb457; color: #202b38; }
+        .analyzer-button:disabled { opacity: .55; cursor: not-allowed; }
+        .analyzer-status, .analyzer-error { font-size: 14px; margin-top: 12px; overflow-wrap: anywhere; }
+        .analyzer-error { color: var(--bad); border-left: 3px solid var(--bad); padding-left: 12px; }
+        .analyzer-privacy { margin-top: 20px !important; border-top: 1px solid var(--rule); padding-top: 14px; }
+        .analyzer-results { border-top: 1px solid var(--rule); margin-top: 40px; padding-top: 26px; scroll-margin-top: 110px; }
+        .analyzer-results-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+        .analyzer-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 24px; background: var(--panel); border: 1px solid var(--rule); }
+        .analyzer-metrics > div { padding: 17px 20px; min-width: 0; }
+        .analyzer-metrics > div + div { border-left: 1px solid var(--rule); }
+        .analyzer-metrics dt { font: 13px var(--mono); color: var(--muted); }
+        .analyzer-metrics dd { margin: 4px 0 0; font-size: clamp(23px, 3vw, 36px); font-weight: 650; letter-spacing: -.045em; color: var(--ink); overflow-wrap: anywhere; }
+        .analyzer-results-body { border: 1px solid var(--rule); }
+        .analyzer-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--rule); }
+        .analyzer-tab { background: var(--panel); border: 0; color: var(--muted); padding: 12px 16px; font-size: 14px; text-align: left; flex: 1 1 180px; border-bottom: 3px solid transparent; }
+        .analyzer-tab[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--orange); font-weight: 650; background: var(--paper); }
+        .analyzer-tab:hover { color: var(--orange); }
+        .analyzer-tab strong { display: block; font: 600 18px var(--mono); margin-bottom: 3px; }
+        .analyzer-list-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 18px 20px; }
+        .analyzer-list-controls label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 3px; color: var(--muted); }
+        .analyzer-list-controls input { background: var(--paper); border: 1px solid var(--rule); color: var(--ink); padding: 8px 10px; border-radius: 0; width: min(100%, 280px); }
+        .analyzer-list-controls > div { min-width: 0; flex: 1 1 210px; }
+        .analyzer-list { padding: 0 20px; margin: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+        .analyzer-list li { margin: 0; padding: 10px 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; min-width: 0; }
+        .analyzer-list a { text-decoration: none; }
+        .analyzer-list a:hover { text-decoration: underline; }
+        .analyzer-pagination { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 16px 20px; }
+        .analyzer-empty { color: var(--muted); padding: 15px 20px 25px; }
+        .analyzer-shell [hidden] { display: none !important; }
+        @media (max-width: 740px) {
+            .analyzer-shell { padding: 0 20px 40px; }
+            .analyzer-grid { grid-template-columns: 1fr; gap: 24px; }
+            .analyzer-panel { padding: 20px; }
+            .analyzer-metrics > div { padding: 14px 11px; }
+            .analyzer-list { grid-template-columns: 1fr; }
+            .analyzer-tab { flex-basis: 130px; padding: 10px 12px; }
+            .analyzer-results { scroll-margin-top: 20px; }
         }
     </style>
 </head>
-<body>
-    <div class="container">
-        <div class="back-link">
-            <a href="/">← Back to Portfolio</a>
+<body class="inner-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+        <nav aria-label="Main navigation" class="site-nav">
+            <a class="wordmark" href="/">harshnagoriya<span>.dev</span></a>
+            <div class="nav-links">
+                <a href="/">Home</a><a href="/work/">Work</a><a href="/research/">Research</a><a href="/lab/">Lab</a><a href="/projects/">Projects</a><a href="/about/">About</a>
+                <a class="resume" href="/assets/Harsh_Resume.pdf" rel="noopener" target="_blank">Résumé ↗</a>
+                <button aria-label="Toggle color theme" class="theme-toggle" id="theme-toggle" title="Toggle color theme" type="button">◐ <span>Theme</span></button>
+            </div>
+        </nav>
+    </header>
+    <main id="main-content">
+        <div class="page-lead analyzer-lead">
+            <h1>Instagram Analyzer<span class="period">.</span></h1>
+            <p>Compare followers and following to see who follows you back.</p>
         </div>
-        <h2>Instagram Analyzer</h2>
-        <p>Steps:</p>
-        <ol>
-            <li>Go to Instagram → Settings → Privacy → Download Your Information</li>
-            <li>Download your data</li>
-            <li>Upload followers.json and following.json files below</li>
-        </ol>
-        
-        <label>Following file (following.json):</label>
-        <input type="file" id="following" accept=".json">
-        
-        <label>Followers file (followers_1.json):</label>
-        <input type="file" id="followers" accept=".json">
-        <button onclick="analyze()">Analyze</button>
-        
-        <div id="result" class="result"></div>
-    </div>
-
+        <div class="analyzer-shell">
+            <div class="analyzer-grid">
+                <aside class="analyzer-instructions" aria-labelledby="instructions-title">
+                    <h2 id="instructions-title">Get your Instagram data</h2>
+                    <ol>
+                        <li>In Instagram, open Accounts Center → Your information and permissions → Export your information.</li>
+                        <li>Create an export for your Instagram profile. Select <strong>Followers and following</strong>, choose <strong>All time</strong> and <strong>JSON</strong>, then export to your device.</li>
+                        <li>Extract the ZIP and open <code>connections/followers_and_following/</code>. Select the following file and every followers file from the same export.</li>
+                    </ol>
+                    <p><a href="https://help.instagram.com/181231772500920" target="_blank" rel="noopener noreferrer">Instagram's export instructions ↗</a></p>
+                </aside>
+                <form class="analyzer-panel" id="analyzer-form" novalidate>
+                    <h2>Select your files</h2>
+                    <p>Use the extracted JSON files, not the ZIP archive.</p>
+                    <div class="analyzer-fields">
+                        <div class="analyzer-field">
+                            <label for="following">Following</label>
+                            <p class="analyzer-hint" id="following-hint"><code>following.json</code> (or numbered following files)</p>
+                            <input type="file" id="following" accept=".json,application/json" multiple required aria-describedby="following-hint following-status">
+                            <p class="analyzer-file-status" id="following-status" aria-live="polite"></p>
+                        </div>
+                        <div class="analyzer-field">
+                            <label for="followers">Followers</label>
+                            <p class="analyzer-hint" id="followers-hint"><code>followers_1.json</code>, <code>followers_2.json</code>, etc. Select all parts.</p>
+                            <input type="file" id="followers" accept=".json,application/json" multiple required aria-describedby="followers-hint followers-status">
+                            <p class="analyzer-file-status" id="followers-status" aria-live="polite"></p>
+                        </div>
+                    </div>
+                    <div class="analyzer-actions">
+                        <button class="analyzer-button primary" id="analyze" type="submit">Analyze</button>
+                        <button class="analyzer-button" id="analyzer-reset" type="reset">Reset</button>
+                    </div>
+                    <p class="analyzer-status" id="analyzer-status" role="status" hidden></p>
+                    <p class="analyzer-error" id="analyzer-error" role="alert" hidden></p>
+                    <p class="analyzer-privacy">Files stay in your browser. No login or uploads.</p>
+                    <noscript><p>Enable JavaScript to compare your files locally.</p></noscript>
+                </form>
+            </div>
+            <section class="analyzer-results" id="result" hidden aria-labelledby="results-title">
+                <div class="analyzer-results-header">
+                    <h2 id="results-title" tabindex="-1">Results</h2>
+                    <button class="analyzer-button" id="download-results" type="button">Download CSV</button>
+                </div>
+                <dl class="analyzer-metrics">
+                    <div><dt>Following</dt><dd id="total-following">0</dd></div>
+                    <div><dt>Followers</dt><dd id="total-followers">0</dd></div>
+                    <div><dt>Mutual</dt><dd id="total-mutual">0</dd></div>
+                </dl>
+                <div class="analyzer-results-body">
+                    <div class="analyzer-tabs" role="group" aria-label="Result categories">
+                        <button class="analyzer-tab" type="button" data-group="notBack" aria-pressed="true"><strong id="count-notBack">0</strong>Don't follow you back</button>
+                        <button class="analyzer-tab" type="button" data-group="notFollowed" aria-pressed="false"><strong id="count-notFollowed">0</strong>You don't follow back</button>
+                        <button class="analyzer-tab" type="button" data-group="mutual" aria-pressed="false"><strong id="count-mutual">0</strong>Mutual follows</button>
+                    </div>
+                    <div class="analyzer-list-controls">
+                        <div><label for="username-search">Search usernames</label><input type="search" id="username-search" placeholder="Search accounts" autocomplete="off" spellcheck="false"></div>
+                        <p class="analyzer-hint" id="result-count" aria-live="polite"></p>
+                    </div>
+                    <ul class="analyzer-list" id="account-list"></ul>
+                    <p class="analyzer-empty" id="empty-list" hidden></p>
+                    <div class="analyzer-pagination" id="pagination" hidden>
+                        <button class="analyzer-button" id="previous-page" type="button">Previous</button>
+                        <span class="analyzer-hint" id="page-label"></span>
+                        <button class="analyzer-button" id="next-page" type="button">Next</button>
+                    </div>
+                </div>
+                <p class="analyzer-hint" style="margin-top: 12px;">Results reflect the exported data, not live Instagram activity.</p>
+            </section>
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Harsh Nagoriya. All rights reserved.</p>
+            <button class="terminal-trigger" id="open-terminal" type="button">~/terminal <kbd>~</kbd></button>
+        </div>
+    </footer>
+    <dialog aria-labelledby="terminal-title" id="terminal">
+        <div class="terminal-bar"><span id="terminal-title">harshnagoriya.dev : terminal</span><button aria-label="Close terminal" id="close-terminal" type="button">×</button></div>
+        <div aria-live="polite" id="terminal-output" role="log"><p>Portfolio shell. Type help to see commands.</p></div>
+        <form id="terminal-form"><label for="terminal-input">guest@hn:~$</label><input aria-label="Terminal command" autocomplete="off" id="terminal-input" spellcheck="false"></form>
+    </dialog>
+    <script defer src="/portfolio.js"></script>
     <script>
-        async function analyze() {
-            const followingFile = document.getElementById('following').files[0];
-            const followersFile = document.getElementById('followers').files[0];
-            
-            if (!followingFile || !followersFile) {
-                alert('Please select both files');
-                return;
+        (() => {
+            'use strict';
+            const $ = id => document.getElementById(id);
+            const form = $('analyzer-form');
+            const fields = [$('following'), $('followers')];
+            const tabs = [...document.querySelectorAll('.analyzer-tab')];
+            const PAGE_SIZE = 50;
+            const fmt = number => number.toLocaleString();
+            let result = null;
+            let group = 'notBack';
+            let page = 0;
+            let run = 0;
+
+            function username(value) {
+                if (typeof value !== 'string') return null;
+                const name = value.trim().toLowerCase();
+                return /^[a-z0-9._]{1,30}$/.test(name) && /[a-z0-9_]/.test(name) ? name : null;
             }
-            
-            try {
-                const followingText = await followingFile.text();
-                const followersText = await followersFile.text();
-                
-                const followingData = JSON.parse(followingText);
-                const followersData = JSON.parse(followersText);
-                
-                // Process data locally
-                const following = [];
-                for (const relationship of followingData.relationships_following || []) {
-                    if (relationship.title) {
-                        following.push(relationship.title);
-                    }
-                }
-                
-                const followers = [];
-                for (const item of followersData || []) {
-                    if (item.string_list_data && item.string_list_data.length > 0 && item.string_list_data[0].value) {
-                        followers.push(item.string_list_data[0].value);
-                    }
-                }
-                
-                const followingNotFollowers = following.filter(user => !followers.includes(user));
-                const followersNotFollowing = followers.filter(user => !following.includes(user));
-                
-                displayResult({
-                    following_but_not_followers: followingNotFollowers,
-                    followers_but_not_following: followersNotFollowing,
-                    summary: {
-                        total_following: following.length,
-                        total_followers: followers.length,
-                        not_following_back: followingNotFollowers.length,
-                        you_dont_follow_back: followersNotFollowing.length
-                    }
-                });
-                
-            } catch (error) {
-                document.getElementById('result').innerHTML = `<div class="red">Error: ${error.message}</div>`;
+
+            function usernameFromLink(value) {
+                if (typeof value !== 'string') return null;
+                try {
+                    const url = new URL(value);
+                    if (!['https:', 'http:'].includes(url.protocol) || !['instagram.com', 'www.instagram.com', 'm.instagram.com'].includes(url.hostname)) return null;
+                    const parts = url.pathname.split('/').filter(Boolean);
+                    const profile = parts[0] === '_u' && parts.length === 2 ? parts[1] : parts.length === 1 ? parts[0] : null;
+                    return profile ? username(decodeURIComponent(profile)) : null;
+                } catch (_) { return null; }
             }
-        }
-        
-        function displayResult(data) {
-            let html = `<div class="section red">Following but not followers (${data.summary.not_following_back}):</div>`;
-            data.following_but_not_followers.forEach(user => {
-                html += `<div class="red"><a href="https://www.instagram.com/${user}" target="_blank">${user}</a></div>`;
+
+            function readRecord(record) {
+                if (!record || typeof record !== 'object' || Array.isArray(record)) return null;
+                const details = Array.isArray(record.string_list_data) ? record.string_list_data : [];
+                for (const detail of details) {
+                    const name = username(detail?.value);
+                    if (name) return name;
+                }
+                const title = username(record.title);
+                if (title) return title;
+                for (const detail of details) {
+                    const name = usernameFromLink(detail?.href);
+                    if (name) return name;
+                }
+                return null;
+            }
+
+            function readExport(data, kind, filename) {
+                const other = kind === 'following' ? 'followers' : 'following';
+                const opposite = new RegExp('^' + other + '(?:_\\d+)?\\.json$', 'i');
+                if (opposite.test(filename)) throw new Error(filename + ' belongs in the ' + other + ' field.');
+                let records;
+                if (Array.isArray(data)) records = data;
+                else if (data && typeof data === 'object' && !Object.hasOwn(data, 'relationships_' + other) && !Object.hasOwn(data, other)) {
+                    if (Array.isArray(data['relationships_' + kind])) records = data['relationships_' + kind];
+                    else if (Array.isArray(data[kind])) records = data[kind];
+                }
+                if (!records) throw new Error(filename + ' is not a supported ' + kind + ' export.');
+                const names = new Set();
+                for (let i = 0; i < records.length; i++) {
+                    const name = readRecord(records[i]);
+                    if (!name) throw new Error(filename + ': could not read account ' + (i + 1) + '. Export Followers and following as JSON again.');
+                    names.add(name);
+                }
+                return names;
+            }
+
+            async function readFiles(files, kind) {
+                if (!files.length) throw new Error('Select your ' + kind + ' JSON file' + (kind === 'followers' ? 's' : '') + '.');
+                const numbers = files.map(file => file.name.match(new RegExp('^' + kind + '_(\\d+)\\.json$', 'i'))).filter(Boolean).map(match => Number(match[1]));
+                if (numbers.length) {
+                    const parts = [...new Set(numbers)].sort((a, b) => a - b);
+                    if (parts.some((number, index) => number !== index + 1)) throw new Error('Some numbered ' + kind + ' files are missing. Select all parts, starting with ' + kind + '_1.json.');
+                }
+                const profiles = new Set();
+                for (const file of files) {
+                    if (!/\.json$/i.test(file.name)) throw new Error(file.name + ': select an extracted JSON file.');
+                    let data;
+                    try { data = JSON.parse((await file.text()).replace(/^\uFEFF/, '')); }
+                    catch (_) { throw new Error(file.name + ' could not be read as JSON. Choose the original extracted file.'); }
+                    for (const name of readExport(data, kind, file.name)) profiles.add(name);
+                }
+                return profiles;
+            }
+
+            function compare(following, followers) {
+                const sorted = items => items.sort((a, b) => a.localeCompare(b));
+                return {
+                    totalFollowing: following.size,
+                    totalFollowers: followers.size,
+                    notBack: sorted([...following].filter(name => !followers.has(name))),
+                    notFollowed: sorted([...followers].filter(name => !following.has(name))),
+                    mutual: sorted([...following].filter(name => followers.has(name)))
+                };
+            }
+
+            function setMessage(id, message) {
+                const element = $(id);
+                element.textContent = message;
+                element.hidden = !message;
+            }
+
+            function clearResults() {
+                result = null;
+                $('result').hidden = true;
+                $('account-list').replaceChildren();
+                $('username-search').value = '';
+                $('empty-list').hidden = true;
+                page = 0;
+                group = 'notBack';
+                setMessage('analyzer-error', '');
+                setMessage('analyzer-status', '');
+            }
+
+            function updateSelection(field) {
+                const names = [...field.files].map(file => file.name);
+                $(field.id + '-status').textContent = names.length > 1 ? fmt(names.length) + ' selected · ' + names.join(', ') : '';
+            }
+
+            function showResults() {
+                $('total-following').textContent = fmt(result.totalFollowing);
+                $('total-followers').textContent = fmt(result.totalFollowers);
+                $('total-mutual').textContent = fmt(result.mutual.length);
+                for (const tab of tabs) $('count-' + tab.dataset.group).textContent = fmt(result[tab.dataset.group].length);
+                $('result').hidden = false;
+                renderList();
+                $('results-title').focus({preventScroll: true});
+                $('result').scrollIntoView({block: 'start', behavior: 'instant'});
+            }
+
+            function renderList() {
+                if (!result) return;
+                tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.group === group)));
+                const query = $('username-search').value.trim().toLowerCase().replace(/^@/, '');
+                const items = result[group].filter(name => name.includes(query));
+                const pages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+                page = Math.max(0, Math.min(page, pages - 1));
+                const start = page * PAGE_SIZE;
+                const end = Math.min(items.length, start + PAGE_SIZE);
+                const list = document.createDocumentFragment();
+                for (const name of items.slice(start, end)) {
+                    const li = document.createElement('li');
+                    const link = document.createElement('a');
+                    link.textContent = '@' + name;
+                    link.href = 'https://www.instagram.com/' + encodeURIComponent(name) + '/';
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    li.append(link);
+                    list.append(li);
+                }
+                $('account-list').replaceChildren(list);
+                $('result-count').textContent = items.length ? fmt(start + 1) + '–' + fmt(end) + ' of ' + fmt(items.length) : '0 accounts';
+                setMessage('empty-list', items.length ? '' : query ? 'No usernames match your search.' : 'No accounts in this category.');
+                $('pagination').hidden = pages <= 1;
+                $('previous-page').disabled = page === 0;
+                $('next-page').disabled = page >= pages - 1;
+                $('page-label').textContent = 'Page ' + fmt(page + 1) + ' of ' + fmt(pages);
+            }
+
+            function setBusy(busy) {
+                $('analyze').disabled = busy;
+                $('analyze').textContent = busy ? 'Analyzing…' : 'Analyze';
+                fields.forEach(field => { field.disabled = busy; });
+                form.setAttribute('aria-busy', String(busy));
+            }
+
+            fields.forEach(field => field.addEventListener('change', () => { run++; clearResults(); updateSelection(field); }));
+            form.addEventListener('reset', () => {
+                run++;
+                clearResults();
+                setBusy(false);
+                fields.forEach(field => { $(field.id + '-status').textContent = ''; });
             });
-            
-            html += `<div class="section green">Followers but not following (${data.summary.you_dont_follow_back}):</div>`;
-            data.followers_but_not_following.forEach(user => {
-                html += `<div class="green"><a href="https://www.instagram.com/${user}" target="_blank">${user}</a></div>`;
+            form.addEventListener('submit', async event => {
+                event.preventDefault();
+                const current = ++run;
+                clearResults();
+                const followingFiles = [...fields[0].files];
+                const followerFiles = [...fields[1].files];
+                if (!followingFiles.length || !followerFiles.length) {
+                    setMessage('analyzer-error', 'Select both your following and followers JSON files.');
+                    (!followingFiles.length ? fields[0] : fields[1]).focus();
+                    return;
+                }
+                setBusy(true);
+                setMessage('analyzer-status', 'Reading files locally…');
+                try {
+                    const following = await readFiles(followingFiles, 'following');
+                    const followers = await readFiles(followerFiles, 'followers');
+                    if (current !== run) return;
+                    result = compare(following, followers);
+                    setMessage('analyzer-status', '');
+                    showResults();
+                } catch (error) {
+                    if (current === run) {
+                        clearResults();
+                        setMessage('analyzer-error', error.message || 'Unable to analyze these files.');
+                    }
+                } finally {
+                    if (current === run) setBusy(false);
+                }
             });
-            
-            const resultDiv = document.getElementById('result');
-            resultDiv.innerHTML = html;
-            resultDiv.classList.add('show');
-        }
+            tabs.forEach(tab => tab.addEventListener('click', () => {
+                group = tab.dataset.group;
+                page = 0;
+                renderList();
+            }));
+            $('username-search').addEventListener('input', () => { page = 0; renderList(); });
+            $('previous-page').addEventListener('click', () => { page--; renderList(); });
+            $('next-page').addEventListener('click', () => { page++; renderList(); });
+            $('download-results').addEventListener('click', () => {
+                if (!result) return;
+                const csv = ['category,username', ...['notBack', 'notFollowed', 'mutual'].flatMap(key => result[key].map(name => ({notBack: 'does_not_follow_back', notFollowed: 'you_do_not_follow_back', mutual: 'mutual'}[key]) + ',' + name))].join('\r\n') + '\r\n';
+                const url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'instagram-relationships.csv';
+                document.body.append(link);
+                link.click();
+                link.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            });
+        })();
     </script>
 </body>
 </html>
