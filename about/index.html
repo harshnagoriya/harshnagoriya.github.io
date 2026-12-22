@@ -63,7 +63,8 @@
         .chat-field input, .chat-field textarea { display: block; width: 100%; min-width: 0; padding: 9px 11px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--text); font: inherit; font-size: 16px; line-height: 1.4; }
         .chat-field textarea { resize: vertical; min-height: 94px; max-height: 200px; }
         .chat-field input::placeholder, .chat-field textarea::placeholder { color: var(--muted); }
-        .chat-verify:empty { display: none; }
+        .chat-verify { min-width: 0; }
+        .chat-verify:empty { min-height: 0; }
         .chat-send { background: #ff9900; color: #202b38; border: 1px solid #ff9900; padding: 9px 14px; border-radius: 6px; min-height: 41px; font-weight: 650; font-size: 14px; }
         .chat-send:hover:not(:disabled) { background: #ffb457; }
         .chat-send:disabled { opacity: .55; cursor: not-allowed; }
@@ -270,13 +271,23 @@
                 if (widgetId != null && window.turnstile) window.turnstile.reset(widgetId);
             }
             function loadTurnstile() {
-                if (window.turnstile) return Promise.resolve();
+                if (window.turnstile && typeof window.turnstile.render === 'function') return Promise.resolve();
                 return new Promise((resolve, reject) => {
                     const script = document.createElement('script');
-                    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+                    let timeout;
+                    const cleanup = () => { clearTimeout(timeout); delete window.contactTurnstileReady; };
+                    const done = () => {
+                        if (!window.turnstile || typeof window.turnstile.render !== 'function') return;
+                        cleanup();
+                        resolve();
+                    };
+                    const fail = () => { cleanup(); script.remove(); reject(new Error('Verification unavailable')); };
+                    window.contactTurnstileReady = done;
+                    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=contactTurnstileReady';
                     script.async = true;
-                    script.addEventListener('load', resolve, {once: true});
-                    script.addEventListener('error', () => { script.remove(); reject(new Error('Verification unavailable')); }, {once: true});
+                    script.addEventListener('load', done, {once: true});
+                    script.addEventListener('error', fail, {once: true});
+                    timeout = setTimeout(fail, 15000);
                     document.head.append(script);
                 });
             }
@@ -290,18 +301,18 @@
                         const config = await response.json();
                         if (typeof config.siteKey !== 'string' || !config.siteKey) throw new Error('Contact service unavailable');
                         await loadTurnstile();
-                        await new Promise(resolve => window.turnstile.ready(resolve));
                         widgetId = window.turnstile.render('#chat-verify', {
                             sitekey: config.siteKey,
                             action: 'contact',
                             theme: document.documentElement.dataset.theme || 'auto',
-                            size: 'flexible',
+                            size: $('chat-verify').clientWidth >= 300 ? 'normal' : 'compact',
                             appearance: 'interaction-only',
-                            callback(value) { token = value; updateButton(); if (!busy && !status.classList.contains('success')) message(''); },
+                            callback(value) { token = value; updateButton(); if (!busy && !status.classList.contains('success') && !status.classList.contains('error')) message(''); },
                             'expired-callback'() { token = ''; updateButton(); message('Refreshing verification…'); resetChallenge(); },
                             'error-callback'() { token = ''; updateButton(); message('Verification unavailable. Reopen the form to retry, or email directly.', 'error'); return true; }
                         });
-                    } catch (_) {
+                    } catch (error) {
+                        console.warn('Contact verification could not initialize:', error instanceof Error ? error.message : 'Unknown error');
                         configPromise = null;
                         message('Messaging is unavailable right now. Please email directly.', 'error');
                     }
