@@ -39,7 +39,10 @@
     <meta name="citation_title" content="Handoff Correctness in LLM Multi-Agent Systems: Contracts, Authority, and Recovery" />
     <meta name="citation_author" content="Sushma Chowdary Mallampati" />
     <meta name="citation_author" content="Harsh Sanjaykumar Nagoriya" />
-    <meta name="citation_publication_date" content="2026/12/13" />
+    <meta name="citation_publication_date" content="2026/12/17" />
+    <meta name="citation_journal_title" content="International Journal of Engineering and Future Technology" />
+    <meta name="citation_volume" content="23" />
+    <meta name="citation_issn" content="2455-6432" />
     <meta name="citation_pdf_url" content="https://harshnagoriya.dev/research/handoff/paper.pdf" />
     <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -67,9 +70,20 @@
       "keywords": "LLM agents, multi-agent systems, delegation, authorization, provenance, handoff",
       "mainEntityOfPage": "https://harshnagoriya.dev/research/handoff/",
       "dateCreated": "2026-12-13",
-      "creativeWorkStatus": "Accepted author manuscript · publication pending",
+      "datePublished": "2026-12-17",
+      "creativeWorkStatus": "Published",
+      "isPartOf": {
+        "@type": "PublicationVolume",
+        "volumeNumber": "23",
+        "isPartOf": {
+          "@type": "Periodical",
+          "name": "International Journal of Engineering and Future Technology",
+          "issn": "2455-6432"
+        }
+      },
       "encoding": {
         "@type": "MediaObject",
+        "name": "Author manuscript",
         "contentUrl": "https://harshnagoriya.dev/research/handoff/paper.pdf",
         "encodingFormat": "application/pdf"
       }
@@ -115,18 +129,19 @@
 <section class="papers-section paper-landing"><div class="container">
 <p class="research-links"><a href="/research/">← All research papers</a></p>
 <article>
-<p class="eyebrow">Accepted author manuscript · publication pending</p>
+<p class="eyebrow">Published research</p>
 <h1 class="citation_title">Handoff Correctness in LLM Multi-Agent Systems: Contracts, Authority, and Recovery</h1>
 <p class="authors citation_author">Sushma Chowdary Mallampati; <a href="https://orcid.org/0000-0002-1300-441X">Harsh Sanjaykumar Nagoriya</a></p>
-<p class="publication">International Journal of Engineering and Future Technology · In press · Accepted November 2026</p>
-<p class="paper-links"><a href="paper.pdf">Read PDF ↓</a> <a href="https://github.com/harshnagoriya/agent-handoff-verification" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/agent-handoff-verification/blob/main/paper/citation.bib">BibTeX ↗</a></p>
+<p class="publication">International Journal of Engineering and Future Technology · Published December 2026 · Vol. 23 · ISSN 2455-6432</p>
+<p class="doi">Repository DOI: <a href="https://doi.org/10.5281/zenodo.25222299" rel="noopener noreferrer">10.5281/zenodo.25222299</a></p>
+<p class="paper-links"><a href="paper.pdf">Author PDF ↓</a> <a href="https://github.com/harshnagoriya/agent-handoff-verification" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/agent-handoff-verification/blob/main/paper/citation.bib">BibTeX ↗</a></p>
 <h2>Abstract</h2>
 <p>Multi-agent systems built from large language models delegate work through prompts, shared state, and tool access. Frameworks usually specify agent selection and communication, but often leave responsibility transfer implicit. A worker may consequently act on stale dependencies, exceed its authority, claim completion without satisfying a postcondition, or continue after cancellation. We review 64 works selected from 81 candidate records, with 72 unique works remaining after deduplication. The corpus covers orchestration, agent security, task allocation, workflow semantics, authorization, and provenance. We derive a nine-field handoff model and a lifecycle separating selection, acceptance, execution, verification, commit, recovery, and revocation. The reviewed literature describes decomposition, routing, and communication more consistently than ownership transfer, task-scoped authority, revocation, and verified completion. Recent security mechanisms formalize capability control and authority lineage, but seldom connect them to task semantics and completion state. We identify delegation-specific failure modes and propose evaluation criteria that distinguish task success from authority conformance, ownership continuity, execution uniqueness, and verified completion. The model provides an analytical basis for checking whether handoff state remains consistent across agents; its combined reliability benefit and coordination cost remain to be evaluated.</p>
 <p class="muted"><strong>Topics:</strong> LLM agents, multi-agent systems, delegation, authorization, provenance, handoff</p>
 <h2>Interactive model</h2><p><a href="/lab/#handoff">Explore handoff verification in the Systems Lab ↗</a>. A simplified browser demonstration, separate from the paper’s reported experiments.</p>
 <h2>Code and reproducibility</h2><p>A companion simulator varies eight return-check predicates and tests duplicate handling. Its balanced synthetic cases do not estimate real-world failure rates.</p><p><a href="https://github.com/harshnagoriya/agent-handoff-verification">Explore code, data and run instructions ↗</a></p>
 <h2>How to cite</h2>
-<p id="paper-citation">Sushma Chowdary Mallampati and Harsh Sanjaykumar Nagoriya. Handoff Correctness in LLM Multi-Agent Systems: Contracts, Authority, and Recovery. Accepted for publication in International Journal of Engineering and Future Technology; author version (2026). https://harshnagoriya.dev/research/handoff/</p>
+<p id="paper-citation">Sushma Chowdary Mallampati and Harsh Sanjaykumar Nagoriya. Handoff Correctness in LLM Multi-Agent Systems: Contracts, Authority, and Recovery. International Journal of Engineering and Future Technology, 23 (2026). https://harshnagoriya.dev/research/handoff/</p>
 <button type="button" class="theme-toggle copy-citation" data-copy-citation>Copy citation</button><span id="copy-status" role="status" aria-live="polite"></span>
 <p>For reproducibility, cite the paper and identify the exact companion repository revision used.</p>
 <h2>Related research</h2><ul><li><a href="/research/coordination/">Coordination Reliability in LLM Multi-Agent Systems: Progress, Failure Detection, Recovery, and Termination</a></li>
