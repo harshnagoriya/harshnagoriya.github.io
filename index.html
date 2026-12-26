@@ -86,7 +86,6 @@
 }
 </script>
   <link href="/portfolio.css" rel="stylesheet" />
-  <link href="/assets/css/home-portrait.0ccf72a4544a.css" rel="stylesheet" />
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -99,62 +98,41 @@
   }
 }</script>
   <style>
-    /* Match the SVG's aspect ratio at every screen width so the path never overlaps the portrait. */
-    .hero-visual.research-flow {
+    .hero-visual.agent-sculpture {
       width: min(100%, 430px);
-      aspect-ratio: 430 / 350;
+      aspect-ratio: 1;
       min-height: 0;
       justify-self: center;
     }
-    .research-flow .hero-portrait { width: 53.488%; padding: 1.86%; }
-    .research-flow .flow-node {
-      color: #7890a7;
-      animation: research-activate 3.84s linear infinite;
-      animation-delay: var(--phase);
+    .agent-sculpture canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
     }
-    .research-flow .flow-head {
-      stroke-dasharray: .01 99.99;
-      animation: research-head 7.68s linear infinite;
+    .agent-motion-toggle {
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 1px solid #435468;
+      border-radius: 50%;
+      color: #9db0c1;
+      background: transparent;
+      cursor: pointer;
+      font: 13px/1 system-ui, sans-serif;
     }
-    .research-flow .flow-trail {
-      opacity: .42;
-      stroke-dasharray: 3.4 96.6;
-      animation: research-trail 7.68s linear infinite;
-    }
-    .research-flow .flow-second { opacity: .6; animation-delay: -3.84s; }
-    .research-flow .flow-trail.flow-second { opacity: .26; }
-    @keyframes research-head { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
-    @keyframes research-trail { from { stroke-dashoffset: 3.4; } to { stroke-dashoffset: -96.6; } }
-    @keyframes research-activate {
-      0%, 100% { color: #ff9900; }
-      13%, 87% { color: #7890a7; }
-    }
-    .flow-pause {
-      position: absolute; right: 0; bottom: 0; width: 26px; height: 26px;
-      margin: 0; opacity: 0; cursor: pointer; z-index: 2;
-    }
-    .flow-pause-control {
-      position: absolute; right: 0; bottom: 0; width: 26px; height: 26px;
-      display: grid; place-items: center; cursor: pointer; color: #a8b8c9;
-      border-radius: 3px; z-index: 1;
-    }
-    .flow-pause-control::before {
-      content: ""; width: 8px; height: 10px; border-inline: 2px solid currentColor;
-    }
-    .flow-pause:checked + .flow-pause-control::before {
-      width: 0; height: 0; border: 0; border-top: 5px solid transparent;
-      border-bottom: 5px solid transparent; border-left: 8px solid currentColor;
-    }
-    .flow-pause:focus-visible + .flow-pause-control { outline: 2px solid #ff9900; outline-offset: 2px; }
-    .flow-pause:hover + .flow-pause-control { color: #ffb45b; }
-    .flow-pause:checked ~ svg .flow-motion { animation-play-state: paused; }
+    .agent-motion-toggle[hidden] { display: none; }
+    .agent-motion-toggle:hover { color: #ffb45b; border-color: #a87336; }
+    .agent-motion-toggle:focus-visible { outline: 2px solid #ff9900; outline-offset: 3px; }
     @media (max-width: 640px) {
-      .hero-visual.research-flow { width: min(100%, 320px); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .research-flow .flow-motion { animation: none; }
-      .research-flow .flow-head, .research-flow .flow-trail { display: none; }
-      .research-flow .flow-pause, .research-flow .flow-pause-control { display: none; }
+      .hero-visual.agent-sculpture { width: min(100%, 330px); }
+      .agent-motion-toggle { width: 34px; height: 34px; }
     }
   </style>
 </head>
@@ -185,48 +163,13 @@
               href="https://scholar.google.com/citations?user=cI0ZKq0AAAAJ">Scholar ↗</a><a
               href="https://www.researchgate.net/profile/Harsh-Sanjaykumar-Nagoriya-4">ResearchGate ↗</a></div>
         </div>
-        <div class="hero-visual research-flow">
-          <input class="flow-pause" id="flow-pause" type="checkbox" aria-label="Pause research animation" />
-          <label class="flow-pause-control" for="flow-pause" title="Pause / resume animation" aria-hidden="true"></label>
-          <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" viewBox="0 0 430 350">
-            <defs>
-              <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-                <path d="M24 0H0V24" stroke="#34495e" stroke-width=".6"/>
-              </pattern>
-              <path id="research-route" pathLength="100" d="M71.29 69.18 Q76 64 83 64 L120 64 Q127 64 131.82 58.93 L141.18 49.07 Q146 44 153 44 L267 44 Q274 44 279.07 48.83 L289.93 59.17 Q295 64 302 64 L345 64 Q352 64 356.95 68.95 L375.05 87.05 Q380 92 380 99 L380 119 Q380 126 375.05 130.95 L358.95 147.05 Q354 152 354 159 L354 204 Q354 211 358.95 215.95 L375.05 232.05 Q380 237 380 244 L380 259 Q380 266 375.05 270.95 L341.95 304.05 Q337 309 330 309 L102 309 Q95 309 90.05 304.05 L40.95 254.95 Q36 250 36 243 L36 115 Q36 108 40.71 102.82 Z"/>
-            </defs>
-            <rect width="430" height="350" fill="url(#grid)"/>
-            <!-- A continuous route through agent coordination, delegation, memory and completion. -->
-            <use href="#research-route" stroke="#7890a7" stroke-width="1.15" opacity=".66"/>
-            <g stroke="#7890a7" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity=".68">
-              <path d="M76 64L54 39L99 27L127 64M76 64L99 27M354 159H363M354 180H363M354 201H363"/>
-              <path d="M36 173H22M380 112H394" opacity=".7"/>
-              <circle cx="22" cy="173" r="2.5"/><circle cx="394" cy="112" r="2.5"/>
-              <path d="M-3 -3L1 0L-3 3" transform="translate(207 44) rotate(0)"/><path d="M-3 -3L1 0L-3 3" transform="translate(325 64) rotate(0)"/><path d="M-3 -3L1 0L-3 3" transform="translate(354 185) rotate(90)"/><path d="M-3 -3L1 0L-3 3" transform="translate(248 309) rotate(180)"/><path d="M-3 -3L1 0L-3 3" transform="translate(36 197) rotate(-90)"/>
-            </g>
-            <g stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
-              <g class="flow-node flow-motion" style="--phase:-3.812s"><circle cx="54" cy="39" r="5.5" fill="#172536" stroke="currentColor"/><circle cx="54" cy="39" r="1.8" fill="currentColor"/></g>
-              <g class="flow-node flow-motion" style="--phase:-3.637s"><circle cx="99" cy="27" r="5.5" fill="#172536" stroke="currentColor"/><circle cx="99" cy="27" r="1.8" fill="currentColor"/></g>
-              <g class="flow-node flow-motion" style="--phase:-3.794s"><circle cx="76" cy="64" r="5.5" fill="#172536" stroke="currentColor"/><circle cx="76" cy="64" r="1.8" fill="currentColor"/></g>
-              <g class="flow-node flow-motion" style="--phase:-3.445s"><circle cx="127" cy="64" r="5.5" fill="#172536" stroke="currentColor"/><circle cx="127" cy="64" r="1.8" fill="currentColor"/></g>
-              <g class="flow-node flow-motion" style="--phase:-2.143s"><rect x="292" y="55" width="16" height="18" rx="3" fill="#172536" stroke="currentColor"/><circle cx="300" cy="64" r="2" fill="currentColor"/></g>
-              <g class="flow-node flow-motion" style="--phase:-1.796s"><rect x="342" y="55" width="16" height="18" rx="3" fill="#172536" stroke="currentColor"/><circle cx="350" cy="64" r="2" fill="currentColor"/></g>
-              <g class="flow-node flow-motion" style="--phase:-0.985s"><path d="M354 159H363" stroke="currentColor"/><rect x="363" y="152" width="47" height="14" rx="2" fill="#172536" stroke="currentColor"/><circle cx="370" cy="159" r="1.65" fill="currentColor"/><path d="M377 157H400M377 161H392" stroke="currentColor" stroke-width=".9" opacity=".6"/></g>
-              <g class="flow-node flow-motion" style="--phase:-0.839s"><path d="M354 180H363" stroke="currentColor"/><rect x="363" y="173" width="47" height="14" rx="2" fill="#172536" stroke="currentColor"/><circle cx="370" cy="180" r="1.65" fill="currentColor"/><path d="M377 178H400M377 182H392" stroke="currentColor" stroke-width=".9" opacity=".6"/></g>
-              <g class="flow-node flow-motion" style="--phase:-0.693s"><path d="M354 201H363" stroke="currentColor"/><rect x="363" y="194" width="47" height="14" rx="2" fill="#172536" stroke="currentColor"/><circle cx="370" cy="201" r="1.65" fill="currentColor"/><path d="M377 199H400M377 203H392" stroke="currentColor" stroke-width=".9" opacity=".6"/></g>
-              <g class="flow-node flow-motion" style="--phase:-2.357s"><rect x="150.5" y="301.5" width="15" height="15" rx="2.5" fill="#172536" stroke="currentColor"/><path d="M154.5 309l2.6 2.8 4.6 -5.3" stroke="currentColor" stroke-width="1.2"/></g>
-              <g class="flow-node flow-motion" style="--phase:-2.162s"><rect x="122.5" y="301.5" width="15" height="15" rx="2.5" fill="#172536" stroke="currentColor"/><path d="M126.5 309l2.6 2.8 4.6 -5.3" stroke="currentColor" stroke-width="1.2"/></g>
-              <g class="flow-node flow-motion" style="--phase:-1.968s"><rect x="94.5" y="301.5" width="15" height="15" rx="2.5" fill="#172536" stroke="currentColor"/><path d="M98.5 309l2.6 2.8 4.6 -5.3" stroke="currentColor" stroke-width="1.2"/></g>
-            </g>
-            <g stroke="#ff9900" stroke-linecap="round">
-              <use href="#research-route" class="flow-trail flow-motion" stroke-width="1.8"/>
-              <use href="#research-route" class="flow-head flow-motion" stroke-width="5.4"/>
-              <use href="#research-route" class="flow-trail flow-motion flow-second" stroke-width="1.8" />
-              <use href="#research-route" class="flow-head flow-motion flow-second" stroke-width="4.5" />
-            </g>
-          </svg>
-          <figure class="hero-portrait"><img alt="Harsh Nagoriya" height="500" src="/assets/img/index.png" width="500" />
-          </figure>
+        <div class="hero-visual agent-sculpture">
+          <canvas id="agent-sculpture" width="430" height="430" role="img"
+            aria-label="Four particle agents exchange task packets through a shared memory structure.">
+            Four agents exchange tasks and update shared memory.
+          </canvas>
+          <button class="agent-motion-toggle" id="agent-motion-toggle" type="button" hidden
+            aria-label="Pause agent animation" title="Pause animation">Ⅱ</button>
         </div>
       </div>
     </div>
@@ -304,6 +247,7 @@
         autocomplete="off" id="terminal-input" spellcheck="false" /></form>
   </dialog>
   <script defer="" src="/portfolio.js"></script>
+  <script defer src="/assets/js/agent-sculpture.js"></script>
 </body>
 
 </html>
