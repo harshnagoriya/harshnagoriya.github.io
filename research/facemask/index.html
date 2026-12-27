@@ -45,7 +45,9 @@
     <meta name="citation_issue" content="1" />
     <meta name="citation_firstpage" content="1" />
     <meta name="citation_lastpage" content="8" />
-    <script type="application/ld+json">{
+    <meta name="citation_pdf_url" content="https://harshnagoriya.dev/research/facemask/paper.pdf" />
+    <script type="application/ld+json">
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -83,7 +85,13 @@
         }
       },
       "pageStart": "1",
-      "pageEnd": "8"
+      "pageEnd": "8",
+      "encoding": {
+        "@type": "MediaObject",
+        "name": "Published version",
+        "contentUrl": "https://harshnagoriya.dev/research/facemask/paper.pdf",
+        "encodingFormat": "application/pdf"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -109,7 +117,8 @@
       ]
     }
   ]
-}</script>
+}
+</script>
 </head>
 <body class="inner-page"><a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header">
@@ -131,7 +140,7 @@
 <p class="authors citation_author"><a href="https://orcid.org/0000-0002-1300-441X">Harsh Nagoriya</a>; Mohak Parekh</p>
 <p class="publication">International Journal of Imaging and Robotics · 2021 · Volume 21, Issue 1 · pp. 1–8 · ISSN 2231-525X</p>
 <p class="doi">Repository DOI: <a href="https://doi.org/10.5281/zenodo.4643681" rel="noopener noreferrer">10.5281/zenodo.4643681</a></p>
-<p class="paper-links"><a href="http://www.ceser.in/ceserp/index.php/iji/issue/archive" rel="noopener noreferrer">Journal archive ↗</a> <a href="citation.bib" download>Download BibTeX ↓</a></p>
+<p class="paper-links"><a href="paper.pdf">Published PDF ↓</a> <a href="http://www.ceser.in/ceserp/index.php/iji/issue/archive" rel="noopener noreferrer">Journal archive ↗</a> <a href="citation.bib" download>Download BibTeX ↓</a></p>
 <h2>Research overview</h2>
 <p>Developed a real-time facemask detection system using a ResNet-101 convolutional neural network trained on 18,236 images. The system achieved 96.02% accuracy and was deployed on Raspberry Pi as a standalone detection system.</p>
 <p class="muted"><strong>Topics:</strong> facemask detection, ResNet-101, Raspberry Pi, computer vision</p>
