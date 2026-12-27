@@ -39,7 +39,11 @@
     <meta name="citation_title" content="Coordination Reliability in LLM Multi-Agent Systems: Progress, Failure Detection, Recovery, and Termination" />
     <meta name="citation_author" content="Sushma Chowdary Mallampati" />
     <meta name="citation_author" content="Harsh Sanjaykumar Nagoriya" />
-    <meta name="citation_publication_date" content="2026/12/13" />
+    <meta name="citation_publication_date" content="2027" />
+    <meta name="citation_journal_title" content="International Journal of Imaging and Robotics" />
+    <meta name="citation_volume" content="27" />
+    <meta name="citation_firstpage" content="1" />
+    <meta name="citation_lastpage" content="28" />
     <meta name="citation_pdf_url" content="https://harshnagoriya.dev/research/coordination/paper.pdf" />
     <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -67,9 +71,22 @@
       "keywords": "multi-agent systems, progress detection, livelock, recovery, termination detection",
       "mainEntityOfPage": "https://harshnagoriya.dev/research/coordination/",
       "dateCreated": "2026-12-13",
-      "creativeWorkStatus": "Accepted author manuscript · publication pending",
+      "datePublished": "2027",
+      "creativeWorkStatus": "Published",
+      "sameAs": "http://www.ceser.in/ceserp/index.php/iji/article/view/7213",
+      "pageStart": "1",
+      "pageEnd": "28",
+      "isPartOf": {
+        "@type": "PublicationVolume",
+        "volumeNumber": "27",
+        "isPartOf": {
+          "@type": "Periodical",
+          "name": "International Journal of Imaging and Robotics"
+        }
+      },
       "encoding": {
         "@type": "MediaObject",
+        "name": "Author manuscript",
         "contentUrl": "https://harshnagoriya.dev/research/coordination/paper.pdf",
         "encodingFormat": "application/pdf"
       }
@@ -115,19 +132,19 @@
 <section class="papers-section paper-landing"><div class="container">
 <p class="research-links"><a href="/research/">← All research papers</a></p>
 <article>
-<p class="eyebrow">Accepted author manuscript · publication pending</p>
+<p class="eyebrow">Published research</p>
 <h1 class="citation_title">Coordination Reliability in LLM Multi-Agent Systems: Progress, Failure Detection, Recovery, and Termination</h1>
 <p class="authors citation_author">Sushma Chowdary Mallampati; <a href="https://orcid.org/0000-0002-1300-441X">Harsh Sanjaykumar Nagoriya</a></p>
-<p class="publication">International Journal of Imaging and Robotics · In press · Accepted December 2026</p>
+<p class="publication">International Journal of Imaging and Robotics · Published · Vol. 27 (2027) · pp. 1–28</p>
 <p class="doi">Repository DOI: <a href="https://doi.org/10.5281/zenodo.25222582" rel="noopener noreferrer">10.5281/zenodo.25222582</a></p>
-<p class="paper-links"><a href="paper.pdf">Read PDF ↓</a> <a href="https://github.com/harshnagoriya/multi-agent-coordination-reliability" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/multi-agent-coordination-reliability/blob/main/paper/citation.bib">BibTeX ↗</a></p>
+<p class="paper-links"><a href="paper.pdf">Author PDF ↓</a> <a href="http://www.ceser.in/ceserp/index.php/iji/article/view/7213" rel="noopener noreferrer">Journal ↗</a> <a href="https://github.com/harshnagoriya/multi-agent-coordination-reliability" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/multi-agent-coordination-reliability/blob/main/paper/citation.bib">BibTeX ↗</a></p>
 <h2>Abstract</h2>
 <p>Agents built on large language models increasingly coordinate through natural-language messages, yet their transcripts reveal little about control state. A team may keep talking without resolving a dependency, pass work around a delegation cycle, or stop while required work remains unfinished. This survey treats coordination reliability as a systems problem centered on progress and termination. We review 62 papers, including 29 core studies of multi-agent coordination or reliability. Across the literature, roles and communication topology are usually specified more clearly than task ownership, dependency state, progress conditions, and terminal predicates. A runtime may therefore struggle to distinguish deadlock, livelock, starvation, or premature completion from slow but valid execution. We organize prior work by the runtime state needed to observe these conditions: task and dependency state, progress witnesses, failure detectors, recovery actions, and termination predicates. We connect research on task graphs, failure attribution, runtime monitoring, and protocol verification with classical results on liveness, deadlock, and distributed termination. We also define an evaluation method that reports progress, detection, recovery, termination correctness, and cost separately from final task quality.</p>
 <p class="muted"><strong>Topics:</strong> multi-agent systems, progress detection, livelock, recovery, termination detection</p>
 <h2>Interactive model</h2><p><a href="/lab/#coordination">Explore progress &amp; failure detection in the Systems Lab ↗</a>. A simplified browser demonstration, separate from the paper’s reported experiments.</p>
 <h2>Code and reproducibility</h2><p>A companion monitor and synthetic policy sweep illustrate progress witnesses, cyclic delegation and silent-worker cases. The simulations were created separately after acceptance.</p><p><a href="https://github.com/harshnagoriya/multi-agent-coordination-reliability">Explore code, data and run instructions ↗</a></p>
 <h2>How to cite</h2>
-<p id="paper-citation">Sushma Chowdary Mallampati and Harsh Sanjaykumar Nagoriya. Coordination Reliability in LLM Multi-Agent Systems: Progress, Failure Detection, Recovery, and Termination. Accepted for publication in International Journal of Imaging and Robotics; author version (2026). https://harshnagoriya.dev/research/coordination/</p>
+<p id="paper-citation">Sushma Chowdary Mallampati and Harsh Sanjaykumar Nagoriya. Coordination Reliability in LLM Multi-Agent Systems: Progress, Failure Detection, Recovery, and Termination. International Journal of Imaging and Robotics, 27 (2027), 1–28. http://www.ceser.in/ceserp/index.php/iji/article/view/7213</p>
 <button type="button" class="theme-toggle copy-citation" data-copy-citation>Copy citation</button><span id="copy-status" role="status" aria-live="polite"></span>
 <p>For reproducibility, cite the paper and identify the exact companion repository revision used.</p>
 <h2>Related research</h2><ul><li><a href="/research/handoff/">Handoff Correctness in LLM Multi-Agent Systems: Contracts, Authority, and Recovery</a></li>
