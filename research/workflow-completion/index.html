@@ -38,8 +38,8 @@
     <link href="/portfolio.css" rel="stylesheet" />
     <meta name="citation_title" content="When Is a Delegated Agent Workflow Finished? Detecting Completion from Delayed Task Reports" />
     <meta name="citation_author" content="Harsh Sanjaykumar Nagoriya" />
-    <meta name="citation_author" content="Sushma Chowdary Mallampati" />
     <meta name="citation_publication_date" content="2026/12/13" />
+    <meta name="citation_doi" content="10.5281/zenodo.25222864" />
     <meta name="citation_pdf_url" content="https://harshnagoriya.dev/research/workflow-completion/paper.pdf" />
     <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -51,28 +51,31 @@
       "headline": "When Is a Delegated Agent Workflow Finished? Detecting Completion from Delayed Task Reports",
       "name": "When Is a Delegated Agent Workflow Finished? Detecting Completion from Delayed Task Reports",
       "description": "With reliable delivery and delays of up to 48 ticks, an empty task list led supervisors to stop early in 531 of 1,536 simulations. Waiting for the parent report before counting each child prevented every early stop in this setting.",
-      "abstract": "A supervisor can declare a workflow complete while a delegated task is still running. We tested eight stopping rules on 1,536 execution schedules under 12 reporting conditions. With reliable delivery and delays of up to 48 ticks, an empty list of visible tasks triggered 531 early stops in 1,536 runs. A counter that applied exact child counts in arrival order stopped early 41 times, each time on a tree that branched below the root. Requiring the parent report before counting a child eliminated these errors and gave the same decision time as a recursive join. A controlled Python task group reproduced the counter failure while one registered task was still running. Both parent-first accounting and the recursive join required a report from every task. With 3% independent terminal-report loss, a single transmission certified none of 512 workflows of size 255. One independent repeat raised that count to 394. When each retry had a one-in-four chance of sharing the first transmission’s loss outcome, the count fell to 64. The certificate covers execution only. A worker can finish with an incorrect answer.",
+      "abstract": "A supervisor can declare a workflow complete while a delegated task is still running. We tested eight stopping rules on 1,536 execution schedules under 12 reporting conditions. With reliable delivery and delays of up to 48 ticks, stopping when the list of visible tasks was empty led to 531 early stops in 1,536 runs. A counter that applied exact child counts in arrival order stopped early 41 times. All of these errors occurred on trees that branched below the root. Requiring the parent report before counting a child eliminated these errors and gave the same decision time as a recursive join. A controlled Python task group reproduced the counter failure while one registered task was still running. Both parent-first accounting and the recursive join required a report from every task. With 3% independent terminal-report loss, a single transmission yielded no certificates in 512 workflows of size 255. With one independent repeat, we obtained 394 certificates. When each retry had a one-in-four chance of sharing the first transmission's loss outcome, the count fell to 64. A returned answer may be wrong even though the certificate establishes that execution has finished.",
       "author": [
         {
           "@type": "Person",
           "name": "Harsh Sanjaykumar Nagoriya",
           "@id": "https://harshnagoriya.dev/#person"
-        },
-        {
-          "@type": "Person",
-          "name": "Sushma Chowdary Mallampati"
         }
       ],
       "inLanguage": "en",
-      "keywords": "termination detection, distributed workflows, discrete-event simulation, structured concurrency, multi-agent systems",
+      "keywords": "discrete-event simulation, distributed workflows, multi-agent systems, structured concurrency, termination detection",
       "mainEntityOfPage": "https://harshnagoriya.dev/research/workflow-completion/",
       "dateCreated": "2026-12-13",
-      "creativeWorkStatus": "Author preprint · not a journal publication",
+      "creativeWorkStatus": "Revised author manuscript",
       "encoding": {
         "@type": "MediaObject",
         "contentUrl": "https://harshnagoriya.dev/research/workflow-completion/paper.pdf",
         "encodingFormat": "application/pdf"
-      }
+      },
+      "dateModified": "2026-12-30",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.25222864"
+      },
+      "sameAs": "https://doi.org/10.5281/zenodo.25222864"
     },
     {
       "@type": "BreadcrumbList",
@@ -117,17 +120,17 @@
 <article>
 <p class="eyebrow">Author preprint · not a journal publication</p>
 <h1 class="citation_title">When Is a Delegated Agent Workflow Finished? Detecting Completion from Delayed Task Reports</h1>
-<p class="authors citation_author"><a href="https://orcid.org/0000-0002-1300-441X">Harsh Sanjaykumar Nagoriya</a>; Sushma Chowdary Mallampati</p>
-<p class="publication">Independent research · Author manuscript · December 2026</p>
+<p class="authors citation_author"><a href="https://orcid.org/0000-0002-1300-441X">Harsh Sanjaykumar Nagoriya</a></p>
+<p class="publication">Independent research · Revised author manuscript · December 2026</p>
 <p class="doi">Repository DOI: <a href="https://doi.org/10.5281/zenodo.25222864" rel="noopener noreferrer">10.5281/zenodo.25222864</a></p>
 <p class="paper-links"><a href="paper.pdf">Read PDF ↓</a> <a href="https://github.com/harshnagoriya/delegated-workflow-simulator" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/delegated-workflow-simulator/blob/main/paper/citation.bib">BibTeX ↗</a></p>
 <h2>Abstract</h2>
-<p>A supervisor can declare a workflow complete while a delegated task is still running. We tested eight stopping rules on 1,536 execution schedules under 12 reporting conditions. With reliable delivery and delays of up to 48 ticks, an empty list of visible tasks triggered 531 early stops in 1,536 runs. A counter that applied exact child counts in arrival order stopped early 41 times, each time on a tree that branched below the root. Requiring the parent report before counting a child eliminated these errors and gave the same decision time as a recursive join. A controlled Python task group reproduced the counter failure while one registered task was still running. Both parent-first accounting and the recursive join required a report from every task. With 3% independent terminal-report loss, a single transmission certified none of 512 workflows of size 255. One independent repeat raised that count to 394. When each retry had a one-in-four chance of sharing the first transmission’s loss outcome, the count fell to 64. The certificate covers execution only. A worker can finish with an incorrect answer.</p>
-<p class="muted"><strong>Topics:</strong> termination detection, distributed workflows, discrete-event simulation, structured concurrency, multi-agent systems</p>
+<p>A supervisor can declare a workflow complete while a delegated task is still running. We tested eight stopping rules on 1,536 execution schedules under 12 reporting conditions. With reliable delivery and delays of up to 48 ticks, stopping when the list of visible tasks was empty led to 531 early stops in 1,536 runs. A counter that applied exact child counts in arrival order stopped early 41 times. All of these errors occurred on trees that branched below the root. Requiring the parent report before counting a child eliminated these errors and gave the same decision time as a recursive join. A controlled Python task group reproduced the counter failure while one registered task was still running. Both parent-first accounting and the recursive join required a report from every task. With 3% independent terminal-report loss, a single transmission yielded no certificates in 512 workflows of size 255. With one independent repeat, we obtained 394 certificates. When each retry had a one-in-four chance of sharing the first transmission's loss outcome, the count fell to 64. A returned answer may be wrong even though the certificate establishes that execution has finished.</p>
+<p class="muted"><strong>Topics:</strong> discrete-event simulation, distributed workflows, multi-agent systems, structured concurrency, termination detection</p>
 <h2>Interactive model</h2><p><a href="/lab/#workflow-completion">Explore workflow termination in the Systems Lab ↗</a>. A simplified browser demonstration, separate from the paper’s reported experiments.</p>
 <h2>Code and reproducibility</h2><p>The public replication package contains 18,432 traces, eight stopping rules, Python scripts and reference measurements. Execution completion is distinct from answer quality.</p><p><a href="https://github.com/harshnagoriya/delegated-workflow-simulator">Explore code, data and run instructions ↗</a></p>
 <h2>How to cite</h2>
-<p id="paper-citation">Harsh Sanjaykumar Nagoriya and Sushma Chowdary Mallampati. When Is a Delegated Agent Workflow Finished? Detecting Completion from Delayed Task Reports. Author preprint (2026). https://harshnagoriya.dev/research/workflow-completion/</p>
+<p id="paper-citation">Harsh Sanjaykumar Nagoriya. When Is a Delegated Agent Workflow Finished? Detecting Completion from Delayed Task Reports. Revised author manuscript (2026). https://doi.org/10.5281/zenodo.25222864</p>
 <button type="button" class="theme-toggle copy-citation" data-copy-citation>Copy citation</button><span id="copy-status" role="status" aria-live="polite"></span>
 <p>For reproducibility, cite the paper and identify the exact companion repository revision used.</p>
 <h2>Related research</h2><ul><li><a href="/research/coordination/">Coordination Reliability in LLM Multi-Agent Systems: Progress, Failure Detection, Recovery, and Termination</a></li>

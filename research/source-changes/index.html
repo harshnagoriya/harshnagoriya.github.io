@@ -38,8 +38,8 @@
     <link href="/portfolio.css" rel="stylesheet" />
     <meta name="citation_title" content="When a Source Changes: Correcting Agent Memory and Validating Delegated Results" />
     <meta name="citation_author" content="Harsh Sanjaykumar Nagoriya" />
-    <meta name="citation_author" content="Sushma Chowdary Mallampati" />
     <meta name="citation_publication_date" content="2026/12/13" />
+    <meta name="citation_doi" content="10.5281/zenodo.25222872" />
     <meta name="citation_pdf_url" content="https://harshnagoriya.dev/research/source-changes/paper.pdf" />
     <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -51,28 +51,31 @@
       "headline": "When a Source Changes: Correcting Agent Memory and Validating Delegated Results",
       "name": "When a Source Changes: Correcting Agent Memory and Validating Delegated Results",
       "description": "A worker can act on outdated information even after an agent corrects its memory. In 480 scripted scenarios, omitting each direct dependency link with a probability of 0.10 left 17 of 265 accepted results based on stale inputs.",
-      "abstract": "Correcting an observation in an agent’s memory can leave an obsolete claim in a summary or in the hands of a worker preparing an action. We study both failures in an in-memory implementation that tracks dependencies at the level of source fields and derived units. When a worker returns, the receiver checks its input generations, current permissions, ownership token, and request key. In 480 scripted scenarios with complete dependencies, both item-level and unit-level tracking prevented stale reads. Withholding entire items denied 21.6% of reads of unaffected units. Unit tracking preserved all of those reads at an additional 79.8 bytes of serialized metadata per unit, while withholding 57.6% of affected reads. Omitting direct dependency links with probability 0.10 left 8.5% of affected reads stale and allowed 17 stale-input commits among 265 accepted results. With complete lineage, ownership checks and duplicate suppression together reproduced the expected effects on all 440 workflows with returning results. In a separate test on 78 LongMemEval questions, a supplied supersession link moved newer evidence to first place on 69 questions, up from 33. Judged answer accuracy increased by 9.0 percentage points, with a paired 95% interval from −3.8 to +21.8 points. The retrieval gain therefore leaves the effect on answer correctness unresolved.",
+      "abstract": "An agent may keep using an old fare quote after a traveler lowers the budget. Even if the agent reports exactly which quote it used, the receiver may accept the result. This can happen when the store has no link from the budget to the quote. We tested how often such errors go undetected in a system that keeps its records in memory. We ran 480 test cases. With all links in place, the store never gave a reader an out-of-date value under either of two rules. One rule set aside a whole item if any claim in it used a field that changed. This blocked 21.6% of reads of claims that the change did not affect. The other rule tracked each claim separately. It kept all those claims available and blocked 57.6% of reads of affected claims. Saving the links this way took an extra 79.8 bytes of metadata per unit. In one test we fixed the inputs each worker reported. With checks on task ownership and repeat requests, all 440 workflows that returned results had the expected effects. When each direct link had a 10% chance of being left out, 8.5% of test reads of affected claims returned old values. With fixed inputs, 17 of 265 accepted results used old values. When workers read from the store, the count was 21 of 261. In six cases the value was already out of date when the worker read it. On 78 LongMemEval questions, marking which earlier evidence the new evidence replaced raised the number of questions with the newer evidence ranked first from 33 to 69. The estimated gain in answer accuracy under a model judge was 9.0 percentage points (paired 95% interval, −3.8 to +21.8).",
       "author": [
         {
           "@type": "Person",
           "name": "Harsh Sanjaykumar Nagoriya",
           "@id": "https://harshnagoriya.dev/#person"
-        },
-        {
-          "@type": "Person",
-          "name": "Sushma Chowdary Mallampati"
         }
       ],
       "inLanguage": "en",
-      "keywords": "agent memory correction, data lineage, stale inputs, LongMemEval, delegated results, multi-agent systems",
+      "keywords": "agent memory, cache invalidation, data provenance, multi-agent systems, optimistic concurrency control",
       "mainEntityOfPage": "https://harshnagoriya.dev/research/source-changes/",
       "dateCreated": "2026-12-13",
-      "creativeWorkStatus": "Author preprint · not a journal publication",
+      "creativeWorkStatus": "Revised author manuscript",
       "encoding": {
         "@type": "MediaObject",
         "contentUrl": "https://harshnagoriya.dev/research/source-changes/paper.pdf",
         "encodingFormat": "application/pdf"
-      }
+      },
+      "dateModified": "2026-12-30",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "DOI",
+        "value": "10.5281/zenodo.25222872"
+      },
+      "sameAs": "https://doi.org/10.5281/zenodo.25222872"
     },
     {
       "@type": "BreadcrumbList",
@@ -117,17 +120,19 @@
 <article>
 <p class="eyebrow">Author preprint · not a journal publication</p>
 <h1 class="citation_title">When a Source Changes: Correcting Agent Memory and Validating Delegated Results</h1>
-<p class="authors citation_author"><a href="https://orcid.org/0000-0002-1300-441X">Harsh Sanjaykumar Nagoriya</a>; Sushma Chowdary Mallampati</p>
-<p class="publication">Independent research · Author manuscript · December 2026</p>
+<p class="authors citation_author"><a href="https://orcid.org/0000-0002-1300-441X">Harsh Sanjaykumar Nagoriya</a></p>
+<p class="publication">Independent research · Revised author manuscript · December 2026</p>
 <p class="doi">Repository DOI: <a href="https://doi.org/10.5281/zenodo.25222872" rel="noopener noreferrer">10.5281/zenodo.25222872</a></p>
 <p class="paper-links"><a href="paper.pdf">Read PDF ↓</a> <a href="https://github.com/harshnagoriya/agent-memory-replay" rel="noopener noreferrer">Code ↗</a> <a href="https://github.com/harshnagoriya/agent-memory-replay/blob/main/paper/citation.bib">BibTeX ↗</a></p>
 <h2>Abstract</h2>
-<p>Correcting an observation in an agent’s memory can leave an obsolete claim in a summary or in the hands of a worker preparing an action. We study both failures in an in-memory implementation that tracks dependencies at the level of source fields and derived units. When a worker returns, the receiver checks its input generations, current permissions, ownership token, and request key. In 480 scripted scenarios with complete dependencies, both item-level and unit-level tracking prevented stale reads. Withholding entire items denied 21.6% of reads of unaffected units. Unit tracking preserved all of those reads at an additional 79.8 bytes of serialized metadata per unit, while withholding 57.6% of affected reads. Omitting direct dependency links with probability 0.10 left 8.5% of affected reads stale and allowed 17 stale-input commits among 265 accepted results. With complete lineage, ownership checks and duplicate suppression together reproduced the expected effects on all 440 workflows with returning results. In a separate test on 78 LongMemEval questions, a supplied supersession link moved newer evidence to first place on 69 questions, up from 33. Judged answer accuracy increased by 9.0 percentage points, with a paired 95% interval from −3.8 to +21.8 points. The retrieval gain therefore leaves the effect on answer correctness unresolved.</p>
-<p class="muted"><strong>Topics:</strong> agent memory correction, data lineage, stale inputs, LongMemEval, delegated results, multi-agent systems</p>
+<p>An agent may keep using an old fare quote after a traveler lowers the budget. Even if the agent reports exactly which quote it used, the receiver may accept the result. This can happen when the store has no link from the budget to the quote. We tested how often such errors go undetected in a system that keeps its records in memory.</p>
+<p>We ran 480 test cases. With all links in place, the store never gave a reader an out-of-date value under either of two rules. One rule set aside a whole item if any claim in it used a field that changed. This blocked 21.6% of reads of claims that the change did not affect. The other rule tracked each claim separately. It kept all those claims available and blocked 57.6% of reads of affected claims. Saving the links this way took an extra 79.8 bytes of metadata per unit. In one test we fixed the inputs each worker reported. With checks on task ownership and repeat requests, all 440 workflows that returned results had the expected effects.</p>
+<p>When each direct link had a 10% chance of being left out, 8.5% of test reads of affected claims returned old values. With fixed inputs, 17 of 265 accepted results used old values. When workers read from the store, the count was 21 of 261. In six cases the value was already out of date when the worker read it. On 78 LongMemEval questions, marking which earlier evidence the new evidence replaced raised the number of questions with the newer evidence ranked first from 33 to 69. The estimated gain in answer accuracy under a model judge was 9.0 percentage points (paired 95% interval, −3.8 to +21.8).</p>
+<p class="muted"><strong>Topics:</strong> agent memory, cache invalidation, data provenance, multi-agent systems, optimistic concurrency control</p>
 <h2>Interactive model</h2><p><a href="/lab/#source-changes">Explore source correction &amp; replay in the Systems Lab ↗</a>. A simplified browser demonstration, separate from the paper’s reported experiments.</p>
 <h2>Code and reproducibility</h2><p>The public replication package contains 480 scripted scenarios, Python replay code and reference CSVs; it excludes the LongMemEval answer judgments and timing measurements.</p><p><a href="https://github.com/harshnagoriya/agent-memory-replay">Explore code, data and run instructions ↗</a></p>
 <h2>How to cite</h2>
-<p id="paper-citation">Harsh Sanjaykumar Nagoriya and Sushma Chowdary Mallampati. When a Source Changes: Correcting Agent Memory and Validating Delegated Results. Author preprint (2026). https://harshnagoriya.dev/research/source-changes/</p>
+<p id="paper-citation">Harsh Sanjaykumar Nagoriya. When a Source Changes: Correcting Agent Memory and Validating Delegated Results. Revised author manuscript (2026). https://doi.org/10.5281/zenodo.25222872</p>
 <button type="button" class="theme-toggle copy-citation" data-copy-citation>Copy citation</button><span id="copy-status" role="status" aria-live="polite"></span>
 <p>For reproducibility, cite the paper and identify the exact companion repository revision used.</p>
 <h2>Related research</h2><ul><li><a href="/research/semantic-coherence/">Semantic Coherence in Agent Memory: A Distributed-Systems Perspective on Consolidation, Forgetting, and Tiered State</a></li>
