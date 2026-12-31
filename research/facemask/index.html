@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Live Facemask Detection System | Harsh Nagoriya</title>
-    <meta name="description" content="Developed a real-time facemask detection system using a ResNet-101 convolutional neural network trained on 18,236 images. The system achieved 96.02% accuracy and was deployed on Raspberry Pi as a standalone detection system." />
+    <meta name="description" content="A 2021 real-time mask classification system using ResNet-101 features and a decision tree, evaluated on an 18,236-image dataset and deployed on Raspberry Pi." />
     <meta content="Harsh Nagoriya" name="author" />
     <meta content="index, follow, max-image-preview:large" name="robots" />
     <meta content="#232f3e" name="theme-color" />
@@ -16,7 +16,7 @@
     <meta property="og:type" content="article" />
     <meta content="Harsh Nagoriya" property="og:site_name" />
     <meta property="og:title" content="Live Facemask Detection System | Harsh Nagoriya" />
-    <meta property="og:description" content="Developed a real-time facemask detection system using a ResNet-101 convolutional neural network trained on 18,236 images. The system achieved 96.02% accuracy and was deployed on Raspberry Pi as a standalone detection system." />
+    <meta property="og:description" content="A 2021 real-time mask classification system using ResNet-101 features and a decision tree, evaluated on an 18,236-image dataset and deployed on Raspberry Pi." />
     <meta content="https://harshnagoriya.dev/assets/img/index.png" property="og:image" />
     <meta content="image/png" property="og:image:type" />
     <meta content="500" property="og:image:width" />
@@ -25,7 +25,7 @@
     <!-- X/Twitter metadata -->
     <meta content="summary" name="twitter:card" />
     <meta name="twitter:title" content="Live Facemask Detection System | Harsh Nagoriya" />
-    <meta name="twitter:description" content="Developed a real-time facemask detection system using a ResNet-101 convolutional neural network trained on 18,236 images. The system achieved 96.02% accuracy and was deployed on Raspberry Pi as a standalone detection system." />
+    <meta name="twitter:description" content="A 2021 real-time mask classification system using ResNet-101 features and a decision tree, evaluated on an 18,236-image dataset and deployed on Raspberry Pi." />
     <meta content="https://harshnagoriya.dev/assets/img/index.png" name="twitter:image" />
     <meta content="Portrait of Harsh Nagoriya" name="twitter:image:alt" />
     <!-- Favicons and web-app manifest -->
@@ -56,7 +56,7 @@
       "url": "https://harshnagoriya.dev/research/facemask/",
       "headline": "Live Facemask Detection System",
       "name": "Live Facemask Detection System",
-      "description": "Developed a real-time facemask detection system using a ResNet-101 convolutional neural network trained on 18,236 images. The system achieved 96.02% accuracy and was deployed on Raspberry Pi as a standalone detection system.",
+      "description": "A 2021 real-time mask classification system using ResNet-101 features and a decision tree, evaluated on an 18,236-image dataset and deployed on Raspberry Pi.",
       "author": [
         {
           "@type": "Person",
@@ -142,7 +142,11 @@
 <p class="doi">Repository DOI: <a href="https://doi.org/10.5281/zenodo.4643681" rel="noopener noreferrer">10.5281/zenodo.4643681</a></p>
 <p class="paper-links"><a href="paper.pdf">Published PDF ↓</a> <a href="http://www.ceser.in/ceserp/index.php/iji/issue/archive" rel="noopener noreferrer">Journal archive ↗</a> <a href="citation.bib" download>Download BibTeX ↓</a></p>
 <h2>Research overview</h2>
-<p>Developed a real-time facemask detection system using a ResNet-101 convolutional neural network trained on 18,236 images. The system achieved 96.02% accuracy and was deployed on Raspberry Pi as a standalone detection system.</p>
+<p>This 2021 study describes a real-time computer-vision system that classifies faces as wearing or not wearing a mask. The authors assembled a dataset of 18,236 images representing these two classes and used a pre-trained ResNet-101 network for feature extraction, followed by a decision-tree classifier.</p>
+        <h2>Method and deployment</h2>
+        <p>The system processes images captured by a camera and applies the trained model to detect mask-wearing status. The prototype was deployed on a Raspberry Pi with a USB camera and a GPIO buzzer, making it a standalone device rather than requiring a continuous connection to a separate inference server.</p>
+        <h2>Reported results</h2>
+        <p>The paper reports 96.02% classification accuracy on its assembled dataset. The reported metric describes that evaluation setting; it is not a general guarantee of performance across all lighting conditions, cameras or populations.</p>
 <p class="muted"><strong>Topics:</strong> facemask detection, ResNet-101, Raspberry Pi, computer vision</p>
 
 <h2>How to cite</h2>

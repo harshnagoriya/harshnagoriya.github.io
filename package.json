@@ -6,7 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "bash build.sh",
-    "start": "npx serve"
+    "start": "npx serve",
+    "test:seo": "node --test tests/seo.test.cjs"
   },
   "repository": {
     "type": "git",

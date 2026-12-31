@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://harshnagoriya.dev/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://harshnagoriya.dev/work/</loc>
@@ -15,6 +16,7 @@
   </url>
   <url>
     <loc>https://harshnagoriya.dev/projects/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://harshnagoriya.dev/about/</loc>
@@ -44,11 +46,14 @@
   </url>
   <url>
     <loc>https://harshnagoriya.dev/research/facemask/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://harshnagoriya.dev/research/attendance/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://harshnagoriya.dev/research/helmet/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>

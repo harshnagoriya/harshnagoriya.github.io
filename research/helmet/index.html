@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Live Helmet Detection System for Detecting Bikers without Helmet | Harsh Nagoriya</title>
-    <meta name="description" content="Developed a computer-vision system for identifying motorcyclists without helmets and detecting license plates from traffic-surveillance imagery." />
+    <meta name="description" content="A 2019 study of helmet detection in traffic video combining Single Shot Multibox Detector (SSD), a custom convolutional classifier and YOLO." />
     <meta content="Harsh Nagoriya" name="author" />
     <meta content="index, follow, max-image-preview:large" name="robots" />
     <meta content="#232f3e" name="theme-color" />
@@ -16,7 +16,7 @@
     <meta property="og:type" content="article" />
     <meta content="Harsh Nagoriya" property="og:site_name" />
     <meta property="og:title" content="Live Helmet Detection System for Detecting Bikers without Helmet | Harsh Nagoriya" />
-    <meta property="og:description" content="Developed a computer-vision system for identifying motorcyclists without helmets and detecting license plates from traffic-surveillance imagery." />
+    <meta property="og:description" content="A 2019 study of helmet detection in traffic video combining Single Shot Multibox Detector (SSD), a custom convolutional classifier and YOLO." />
     <meta content="https://harshnagoriya.dev/assets/img/index.png" property="og:image" />
     <meta content="image/png" property="og:image:type" />
     <meta content="500" property="og:image:width" />
@@ -25,7 +25,7 @@
     <!-- X/Twitter metadata -->
     <meta content="summary" name="twitter:card" />
     <meta name="twitter:title" content="Live Helmet Detection System for Detecting Bikers without Helmet | Harsh Nagoriya" />
-    <meta name="twitter:description" content="Developed a computer-vision system for identifying motorcyclists without helmets and detecting license plates from traffic-surveillance imagery." />
+    <meta name="twitter:description" content="A 2019 study of helmet detection in traffic video combining Single Shot Multibox Detector (SSD), a custom convolutional classifier and YOLO." />
     <meta content="https://harshnagoriya.dev/assets/img/index.png" name="twitter:image" />
     <meta content="Portrait of Harsh Nagoriya" name="twitter:image:alt" />
     <!-- Favicons and web-app manifest -->
@@ -55,7 +55,7 @@
       "url": "https://harshnagoriya.dev/research/helmet/",
       "headline": "Live Helmet Detection System for Detecting Bikers without Helmet",
       "name": "Live Helmet Detection System for Detecting Bikers without Helmet",
-      "description": "Developed a computer-vision system for identifying motorcyclists without helmets and detecting license plates from traffic-surveillance imagery.",
+      "description": "A 2019 study of helmet detection in traffic video combining Single Shot Multibox Detector (SSD), a custom convolutional classifier and YOLO.",
       "author": [
         {
           "@type": "Person",
@@ -137,7 +137,11 @@
 <p class="doi">Repository DOI: <a href="https://doi.org/10.5281/zenodo.4050483" rel="noopener noreferrer">10.5281/zenodo.4050483</a></p>
 <p class="paper-links"><a href="paper.pdf">Published PDF ↓</a> <a href="http://www.publishingindia.com/ijkbcs/72/live-helmet-detection-system-for-detecting-bikers-without-helmet/887/6156/" rel="noopener noreferrer">Journal Article ↗</a> <a href="citation.bib" download>Download BibTeX ↓</a></p>
 <h2>Research overview</h2>
-<p>Developed a computer-vision system for identifying motorcyclists without helmets and detecting license plates from traffic-surveillance imagery.</p>
+<p>This 2019 study presents a multi-stage computer-vision architecture for identifying motorcyclists without helmets from traffic-surveillance video. It combines object detection with helmet classification, rather than asking one classifier to perform the entire task.</p>
+        <h2>Method and architecture</h2>
+        <p>The system uses the Single Shot Multibox Detector (SSD) to locate motorcycles and riders in video frames. It groups similar images using SIFT, extracts the head region, and applies a custom convolutional neural network to distinguish the helmet and no-helmet classes. A separate YOLO model is used to locate license plates.</p>
+        <h2>Reported results</h2>
+        <p>The paper reports approximately 96.97% accuracy for the helmet-classification model. This is a classification result for the study’s dataset, not an end-to-end measure of every detection stage or a guarantee of performance in uncontrolled traffic conditions.</p>
 <p class="muted"><strong>Topics:</strong> helmet detection, motorcycle safety, computer vision, object detection</p>
 
 <h2>How to cite</h2>

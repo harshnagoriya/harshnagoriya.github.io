@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <title>Attendance System using Face Recognition utilizing OpenCV Image Processing Library | Harsh Nagoriya</title>
-    <meta name="description" content="Presented an automated attendance system using facial recognition and OpenCV image processing to identify registered users and maintain attendance records." />
+    <meta name="description" content="A 2020 classroom-attendance system using Raspberry Pi cameras, cloud-based OpenCV processing, Haar face detection and Eigenfaces for enrolled-student recognition." />
     <meta content="Harsh Nagoriya" name="author" />
     <meta content="index, follow, max-image-preview:large" name="robots" />
     <meta content="#232f3e" name="theme-color" />
@@ -16,7 +16,7 @@
     <meta property="og:type" content="article" />
     <meta content="Harsh Nagoriya" property="og:site_name" />
     <meta property="og:title" content="Attendance System using Face Recognition utilizing OpenCV Image Processing Library | Harsh Nagoriya" />
-    <meta property="og:description" content="Presented an automated attendance system using facial recognition and OpenCV image processing to identify registered users and maintain attendance records." />
+    <meta property="og:description" content="A 2020 classroom-attendance system using Raspberry Pi cameras, cloud-based OpenCV processing, Haar face detection and Eigenfaces for enrolled-student recognition." />
     <meta content="https://harshnagoriya.dev/assets/img/index.png" property="og:image" />
     <meta content="image/png" property="og:image:type" />
     <meta content="500" property="og:image:width" />
@@ -25,7 +25,7 @@
     <!-- X/Twitter metadata -->
     <meta content="summary" name="twitter:card" />
     <meta name="twitter:title" content="Attendance System using Face Recognition utilizing OpenCV Image Processing Library | Harsh Nagoriya" />
-    <meta name="twitter:description" content="Presented an automated attendance system using facial recognition and OpenCV image processing to identify registered users and maintain attendance records." />
+    <meta name="twitter:description" content="A 2020 classroom-attendance system using Raspberry Pi cameras, cloud-based OpenCV processing, Haar face detection and Eigenfaces for enrolled-student recognition." />
     <meta content="https://harshnagoriya.dev/assets/img/index.png" name="twitter:image" />
     <meta content="Portrait of Harsh Nagoriya" name="twitter:image:alt" />
     <!-- Favicons and web-app manifest -->
@@ -56,7 +56,7 @@
       "url": "https://harshnagoriya.dev/research/attendance/",
       "headline": "Attendance System using Face Recognition utilizing OpenCV Image Processing Library",
       "name": "Attendance System using Face Recognition utilizing OpenCV Image Processing Library",
-      "description": "Presented an automated attendance system using facial recognition and OpenCV image processing to identify registered users and maintain attendance records.",
+      "description": "A 2020 classroom-attendance system using Raspberry Pi cameras, cloud-based OpenCV processing, Haar face detection and Eigenfaces for enrolled-student recognition.",
       "author": [
         {
           "@type": "Person",
@@ -144,7 +144,11 @@
 <p class="doi">DOI: <a href="https://doi.org/10.22214/ijraset.2020.6297" rel="noopener noreferrer">10.22214/ijraset.2020.6297</a></p>
 <p class="paper-links"><a href="paper.pdf">Published PDF ↓</a> <a href="https://www.ijraset.com/ijraset-volume/volume8-issueVI-june2020" rel="noopener noreferrer">Journal issue ↗</a> <a href="citation.bib" download>Download BibTeX ↓</a></p>
 <h2>Research overview</h2>
-<p>Presented an automated attendance system using facial recognition and OpenCV image processing to identify registered users and maintain attendance records.</p>
+<p>This 2020 paper proposes a classroom attendance system in which Raspberry Pi-connected cameras periodically capture classroom images. A local client sends the images to a cloud server, where OpenCV processes them against the enrolled students’ face templates and the attendance record is updated for the appropriate course.</p>
+        <h2>Method and system architecture</h2>
+        <p>The recognition pipeline combines grayscale conversion and histogram normalization with Haar face detection. Detected faces are cropped and resized to 128 × 128 pixels before an Eigenfaces-based recognition step. The proposed client-server separation moves image-processing work away from the camera devices and onto a shared backend.</p>
+        <h2>Implementation and scope</h2>
+        <p>The paper describes a Python and OpenCV implementation tested using Anaconda and Jupyter Notebook. It presents a system architecture and recognition method rather than a large-scale accuracy benchmark. The work focuses on automating attendance records for enrolled students.</p>
 <p class="muted"><strong>Topics:</strong> face recognition, OpenCV, attendance system, computer vision</p>
 
 <h2>How to cite</h2>
